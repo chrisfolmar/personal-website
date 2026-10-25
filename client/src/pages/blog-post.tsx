@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { ArrowLeft, Calendar, Clock, Share2, Link2, Check, Archive, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import { SiX, SiFacebook, SiLinkedin } from "react-icons/si";
+import { SiX, SiFacebook } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { blogPosts } from "@/lib/data";
 import { relatedCaseStudiesForPost, relatedPostsForPost } from "@/lib/relations";
 import { formatDate } from "@/lib/utils";
@@ -325,7 +326,7 @@ export default function BlogPost() {
                 onClick={() => handleShare("linkedin")}
                 aria-label="Share on LinkedIn"
               >
-                <SiLinkedin className="h-4 w-4" />
+                <FaLinkedin className="h-4 w-4" />
                 LinkedIn
               </Button>
               <Button

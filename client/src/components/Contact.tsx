@@ -13,7 +13,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, CheckCircle2, AlertOctagon, ShieldAlert } from "lucide-react";
-import { SiGithub, SiLinkedin, SiX, SiInstagram, SiMedium } from "react-icons/si";
+import { SiGithub, SiX, SiInstagram, SiMedium } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { ExtendedContactFormData } from "@/types";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
@@ -340,7 +341,7 @@ export default function Contact() {
                   let SocialIcon = SiGithub;
                   switch (social.icon) {
                     case "github": SocialIcon = SiGithub; break;
-                    case "linkedin": SocialIcon = SiLinkedin; break;
+                    case "linkedin": SocialIcon = FaLinkedin; break;
                     case "twitter": SocialIcon = SiX; break;
                     case "instagram": SocialIcon = SiInstagram; break;
                     case "fileText": SocialIcon = SiMedium; break;

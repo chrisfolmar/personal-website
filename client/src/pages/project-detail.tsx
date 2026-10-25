@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation, useParams } from "wouter";
+import { Link, useLocation, useParams } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Code, ExternalLink, Globe } from "lucide-react";
 import { projects } from "@/lib/data";
@@ -228,13 +228,10 @@ export default function ProjectDetail() {
                       .replace(/\s+/g, '-');
                       
                     return (
-                      <div 
+                      <Link
                         key={index} 
-                        className="group cursor-pointer"
-                        onClick={() => {
-                          window.scrollTo(0, 0);
-                          setLocation(`/project/${urlTitle}`);
-                        }}
+                        href={`/project/${urlTitle}`}
+                        className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                       >
                         <div className="mb-3 overflow-hidden rounded-lg" style={{ height: '200px' }}>
                           <LazyImage 
@@ -249,7 +246,7 @@ export default function ProjectDetail() {
                         <h4 className="font-bold group-hover:text-primary transition-colors">
                           {relatedProject.title}
                         </h4>
-                      </div>
+                      </Link>
                     );
                   })}
               </div>

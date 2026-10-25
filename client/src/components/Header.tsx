@@ -101,7 +101,7 @@ export default function Header() {
 
           <button
             id="menu-toggle"
-            className="lg:hidden text-foreground/80 focus:outline-none"
+            className="lg:hidden text-foreground/80 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             aria-label="Toggle navigation menu"
             onClick={toggleMobileMenu}
           >

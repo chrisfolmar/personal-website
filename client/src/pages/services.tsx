@@ -139,9 +139,9 @@ export default function ServicesPage() {
                 delay={i * 0.04}
                 className="bg-card border border-border rounded-md p-6 md:p-7"
               >
-                <div className="font-display text-lg font-semibold text-foreground">
+                <h4 className="font-display text-lg font-semibold text-foreground">
                   {o.title}
-                </div>
+                </h4>
                 <p className="mt-3 text-[0.975rem] leading-relaxed text-muted-foreground">
                   {o.body}
                 </p>
@@ -218,9 +218,9 @@ export default function ServicesPage() {
                 delay={i * 0.04}
                 className="bg-card border border-border rounded-md p-6"
               >
-                <div className="font-display text-base font-semibold text-foreground">
+                <h4 className="font-display text-base font-semibold text-foreground">
                   {group.region}
-                </div>
+                </h4>
                 <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
                   {group.cities.map((city) => (
                     <li key={city}>{city}</li>
@@ -258,9 +258,9 @@ export default function ServicesPage() {
                 delay={i * 0.03}
                 className="p-6 md:p-7"
               >
-                <div className="font-display text-base md:text-lg font-semibold text-foreground">
+                <h4 className="font-display text-base md:text-lg font-semibold text-foreground">
                   {faq.question}
-                </div>
+                </h4>
                 <p className="mt-3 text-[0.975rem] leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </p>

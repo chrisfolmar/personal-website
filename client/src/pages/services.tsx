@@ -26,6 +26,8 @@ import SignatureMotif from "@/components/SignatureMotif";
 import { SERVICE_AREA_CITIES, SERVICE_AREA_REGIONS } from "@/lib/metadata/seo";
 import { SERVICES_METADATA } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
+import { projects } from "@/lib/data";
+import { projectIdSegment } from "@/lib/metadata/routes";
 
 interface Offering {
   title: string;
@@ -105,6 +107,7 @@ export default function ServicesPage() {
     <div className="pt-28 md:pt-32 pb-20 md:pb-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="Freelance · Seacoast NH · Southern ME · North Shore MA"
           title={
             <>
@@ -178,6 +181,20 @@ export default function ServicesPage() {
                 Built for the Friday-night phone search, not for a
                 desktop in 2009.
               </p>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Earlier WordPress work (not the stack I offer today):
+              </p>
+              <ul className="mt-2 space-y-2">
+                {projects.filter((project) =>
+                  project.tags.some((tag) => tag === "Food & Beverage" || tag === "Hospitality"),
+                ).map((project) => (
+                  <li key={project.title}>
+                    <Link href={`/project/${projectIdSegment(project)}`} className="text-primary underline underline-offset-4">
+                      {project.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </FadeIn>
             <FadeIn delay={0.04} className="bg-card border border-border rounded-md p-6 md:p-7">
               <div className="text-eyebrow mb-3">Practitioners &amp; private practices</div>
@@ -192,6 +209,18 @@ export default function ServicesPage() {
                 an engagement starts, what it costs, and how to get in
                 touch without friction. Accessible by default.
               </p>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Earlier WordPress work (not the stack I offer today):
+              </p>
+              <ul className="mt-2 space-y-2">
+                {projects.filter((project) => project.tags.includes("Professional Services")).map((project) => (
+                  <li key={project.title}>
+                    <Link href={`/project/${projectIdSegment(project)}`} className="text-primary underline underline-offset-4">
+                      {project.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </FadeIn>
           </div>
         </section>

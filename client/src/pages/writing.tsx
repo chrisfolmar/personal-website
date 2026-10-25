@@ -133,6 +133,7 @@ export default function WritingIndex() {
     <div className="pt-28 md:pt-32 pb-20 md:pb-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="Writing"
           title="Field notes from the work."
           description="On AI-enabled operations, engineering leadership, business systems, and the small-business web work I keep on the side."

@@ -73,6 +73,7 @@ export default function CaseStudyDetail() {
         </Button>
 
         <SectionHeader
+          headingLevel={1}
           eyebrow="Case study"
           title={study.title}
           description={study.summary}

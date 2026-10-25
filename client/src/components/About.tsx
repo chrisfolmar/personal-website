@@ -58,6 +58,7 @@ function About() {
     <section id="about" className="py-20 md:py-28 bg-muted/30 border-y border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="About"
           title="Twelve years in tech, still figuring out the husband and dad part."
           description="The career arc and the operating instincts I've built along the way."

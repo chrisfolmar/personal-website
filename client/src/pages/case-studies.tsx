@@ -26,6 +26,7 @@ export default function CaseStudies() {
     <div className="pt-28 md:pt-32 pb-20 md:pb-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="Case studies"
           title="The work I keep coming back to."
           description="Deep dives on the work I'm proudest of — the problem, the change, the systems that came out of it, and the measurable impact."

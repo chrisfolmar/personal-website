@@ -77,6 +77,7 @@ export default function BeliefsPage() {
     <div className="pt-28 md:pt-32 pb-20 md:pb-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="Things I believe"
           title="Working theories about how things actually get done."
           description="Opinions I currently hold about engineering, operations, leadership, and life around the work. Dated, updatable, and open to disagreement."

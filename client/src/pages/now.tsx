@@ -188,6 +188,7 @@ export default function NowPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Now"
+          headingLevel={1}
           title="What I'm focused on, this season."
           description="A short, honest look at what I'm focused on right now: at work, at home with a brand-new baby in the house, and in whatever quiet hours are left over."
         />

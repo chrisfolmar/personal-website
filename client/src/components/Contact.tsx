@@ -163,6 +163,7 @@ export default function Contact() {
     <section id="contact" className="py-20 md:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
+          headingLevel={1}
           eyebrow="Get in touch"
           title="Have a project in mind, or want to compare notes?"
           description="The best way to reach me is the form below, or any of the channels listed here."

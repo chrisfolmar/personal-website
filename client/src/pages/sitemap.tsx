@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -13,15 +14,23 @@ import {
   Layers,
   MapPin,
 } from "lucide-react";
-import { visibleBlogPosts, caseStudies } from "@/lib/data";
+import { visibleBlogPosts, caseStudies, projects } from "@/lib/data";
 import { DEFAULT_METADATA } from "@/lib/metadata/seo";
-import { SITEMAP_METADATA } from "@/lib/metadata/routes";
+import { SITEMAP_METADATA, projectIdSegment } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
 import SectionHeader from "@/components/SectionHeader";
 import FadeIn from "@/components/FadeIn";
 
 export default function Sitemap() {
   usePageSeo(SITEMAP_METADATA);
+
+  useEffect(() => {
+    // The browser looks for fragment targets before this client-rendered
+    // content mounts, so finish project-list navigation once it exists.
+    if (window.location.hash === "#projects") {
+      document.getElementById("projects")?.scrollIntoView();
+    }
+  }, []);
 
   const mainSections = [
     { id: "home", label: "Home", icon: Home },
@@ -57,9 +66,10 @@ export default function Sitemap() {
         </FadeIn>
 
         <SectionHeader
+          headingLevel={1}
           eyebrow="Sitemap"
           title="Everything on the site, in one place."
-          description="A quick index of the pages, case studies, and posts here — useful if you landed on something specific and want to see what else is around."
+          description="A quick index of the pages, case studies, projects, and posts here — useful if you landed on something specific and want to see what else is around."
         />
 
         <div className="grid lg:grid-cols-2 gap-6 md:gap-8 max-w-5xl">
@@ -113,6 +123,22 @@ export default function Sitemap() {
                     className="block px-2 py-2 rounded-md text-foreground hover:bg-muted transition-colors"
                   >
                     {study.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+
+          <FadeIn delay={0.12} className="bg-card border border-border rounded-md p-6 md:p-7">
+            <h2 id="projects" className="text-eyebrow mb-5 scroll-mt-28">Projects</h2>
+            <ul className="space-y-1">
+              {projects.map((project) => (
+                <li key={project.title}>
+                  <Link
+                    href={`/project/${projectIdSegment(project)}`}
+                    className="block px-2 py-2 rounded-md text-foreground hover:bg-muted transition-colors"
+                  >
+                    {project.title}
                   </Link>
                 </li>
               ))}

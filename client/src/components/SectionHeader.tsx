@@ -7,6 +7,7 @@ interface SectionHeaderProps {
   description?: ReactNode;
   align?: "left" | "center";
   size?: "page" | "sub";
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   icon?: ReactNode;
   delay?: number;
   className?: string;
@@ -19,11 +20,13 @@ function SectionHeader({
   description,
   align = "left",
   size = "page",
+  headingLevel = 2,
   icon,
   delay = 0,
   className,
   children,
 }: SectionHeaderProps) {
+  const Heading = `h${headingLevel}` as keyof JSX.IntrinsicElements;
   const isSub = size === "sub";
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
   const defaultSpacing = isSub ? "mb-4" : "max-w-3xl mb-12 md:mb-14";
@@ -44,10 +47,10 @@ function SectionHeader({
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary/10 text-primary">
             {icon}
           </span>
-          {title ? <h2 className={titleClass}>{title}</h2> : null}
+          {title ? <Heading className={titleClass}>{title}</Heading> : null}
         </div>
       ) : (
-        <h2 className={titleClass}>{title}</h2>
+        <Heading className={titleClass}>{title}</Heading>
       )
     ) : null;
 

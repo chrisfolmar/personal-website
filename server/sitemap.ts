@@ -79,8 +79,8 @@ export function buildSitemapEntries(): UrlEntry[] {
   //                    so there is no indexable content there.
   //
   // Low-priority inclusions (included below, not excluded):
-  //   /project/:id   — Legacy project detail pages are orphaned (no nav links).
-  //                    Kept at priority 0.5 for passive discoverability;
+  //   /project/:id   — Earlier projects linked from the HTML sitemap and,
+  //                    for freelance examples, Services. Kept at priority 0.5;
   //                    remove the loop below if these pages are retired.
 
   // Visible blog posts (excludes hidden: true and external posts whose
@@ -107,8 +107,8 @@ export function buildSitemapEntries(): UrlEntry[] {
     });
   }
 
-  // Project detail pages — legacy pages kept for SEO discoverability;
-  // no nav links point here. Low priority. See exclusions note above.
+  // Project detail pages — linked from the HTML sitemap, with contextual
+  // restaurant and therapy examples on Services. See note above.
   for (const project of projects) {
     entries.push({
       loc: `${SITE}/project/${projectIdSegment(project)}`,

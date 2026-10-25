@@ -202,7 +202,7 @@ export default function BlogPost() {
           Back to writing
         </Button>
 
-        <SectionHeader eyebrow={post.category} title={post.title}>
+        <SectionHeader headingLevel={1} eyebrow={post.category} title={post.title}>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4" />

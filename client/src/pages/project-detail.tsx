@@ -94,21 +94,15 @@ export default function ProjectDetail() {
   return (
     <div className="py-20">
       <div className="container mx-auto px-4">
-        <Button 
-          variant="ghost" 
-          onClick={() => {
-            setLocation("/");
-            setTimeout(() => {
-              const projectsSection = document.getElementById("projects");
-              if (projectsSection) {
-                projectsSection.scrollIntoView({ behavior: "smooth" });
-              }
-            }, 100);
-          }}
+        <Button
+          asChild
+          variant="ghost"
           className="mb-6 flex items-center"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Projects
+          <a href="/sitemap#projects">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Projects
+          </a>
         </Button>
         
         <motion.div

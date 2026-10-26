@@ -94,7 +94,11 @@ function WritingCard({
           {body}
         </a>
       ) : (
-        <Link href={href ?? `/blog/${id}`} className={cardClassName}>
+        <Link
+          href={href ?? `/blog/${id}`}
+          className={cardClassName}
+          data-testid={`writing-card-${id}`}
+        >
           {body}
         </Link>
       )}

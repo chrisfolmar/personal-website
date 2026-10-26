@@ -530,6 +530,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 1,
+    hidden: true,
+    archiveNote:
+      "This is from my WordPress freelance years. I no longer build on WordPress and I would not write it this way today. Kept here for the record.",
     title: "Helping Small Businesses Thrive with WordPress",
     excerpt:
       "How custom WordPress solutions can provide small businesses with professional websites that they can maintain themselves, reducing long-term costs while maintaining quality.",
@@ -566,6 +569,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 5,
+    hidden: true,
+    archiveNote:
+      "An early reflection from 2024. It reads more generic than I would like, so it is archived rather than featured. The real version of this story lives on the About page.",
     title: "Finding the Perfect Balance: Life as a Web Developer and New Husband",
     excerpt:
       "Reflections on the journey of balancing a growing freelance web development business with personal milestones and the lessons learned along the way.",
@@ -602,6 +608,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 2,
+    hidden: true,
+    archiveNote:
+      "From my WordPress freelance years. The idea (build something the client can run themselves) still holds, but the tooling and my approach have moved on.",
     title: "The 'Minimum Cost, Maximum Support' Approach to Web Development",
     excerpt:
       "Exploring my philosophy of creating websites that clients can maintain themselves while providing support only when needed, making web presence more affordable for small businesses.",
@@ -649,6 +658,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: 3,
+    hidden: true,
+    archiveNote:
+      "Written in 2024 while I was building WordPress sites for therapists. The principles still apply, but I do not build this way anymore, so it is archived.",
     title: "Designing Websites for Healthcare Professionals",
     excerpt:
       "Special considerations when creating websites for therapists, healthcare providers, and wellness professionals that balance professionalism with accessibility and comfort.",
@@ -897,7 +909,7 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     title: "Team GSD: AI-Enabled Workflow Transformation",
     summary:
-      "Standing up a cross-functional AI transformation effort across five departments, turning the repetitive operational work that bogs teams down into systems that just run.",
+      "Standing up a cross-functional AI transformation effort across five departments, turning the repetitive operational work that bogs teams down into automation the teams own and trust.",
     problem:
       "Operational teams across Finance, Customer Success, Catalog, Fulfillment, and Support were spending huge portions of their week on repetitive, low-leverage work: copy/paste between systems, manual reconciliation, drafting the same email a hundred different ways. Traditional automation projects were too slow and too narrow to keep up.",
     context:

@@ -23,9 +23,9 @@ test.describe("smoke: writing", () => {
       "href",
       "https://builders.fullscript.com/posts/elevating-your-team-through-effective-feedback-insights-from-a-fullscript-technical-lead",
     );
-    await expect(
-      startHere.locator('a[href="/case-studies/scaling-bse-throughput"]'),
-    ).toHaveCount(0);
+    await expect(startHere.locator('a[href="/case-studies/scaling-bse-throughput"]')).toHaveCount(
+      0,
+    );
 
     const featuredText = await startHere.textContent();
     expect(featuredText?.match(/2024/g)).toHaveLength(1);
@@ -40,7 +40,7 @@ test.describe("smoke: writing", () => {
     const allChip = page.getByTestId("category-chip-all");
     await expect(allChip).toBeVisible();
 
-    const articlesBefore = await page.locator("article, a[href^='/blog/']").count();
+    const articlesBefore = await page.getByTestId(/^writing-card-/).count();
     expect(articlesBefore).toBeGreaterThan(0);
 
     // Click the first non-"All" chip.
@@ -55,7 +55,7 @@ test.describe("smoke: writing", () => {
       if (!testId || testId === "category-chip-all") continue;
       await chip.click();
       await page.waitForURL(/category=/);
-      const after = await page.locator("article, a[href^='/blog/']").count();
+      const after = await page.getByTestId(/^writing-card-/).count();
       if (after !== articlesBefore && after > 0) {
         narrowed = true;
         break;

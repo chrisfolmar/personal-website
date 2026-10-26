@@ -196,9 +196,9 @@ export const BELIEFS_METADATA: SitemapPageSeoOptions = {
 };
 
 export const SERVICES_TITLE =
-  "Web Design for Restaurants & Therapists — Seacoast NH, Southern ME, North Shore MA | Chris Folmar";
+  "Small Business Web Design in Seacoast NH | Chris Folmar";
 export const SERVICES_DESCRIPTION =
-  "Freelance web design and development for small local businesses across Seacoast New Hampshire, Southern Maine, and the North Shore of Massachusetts. Modern, fast, accessible websites for restaurants, therapists, and other independent businesses — built and supported by Chris Folmar, based in Durham, NH.";
+  "Fast, accessible websites for Seacoast NH small businesses, built and supported by Chris Folmar. Get in touch to book a free discovery call.";
 
 // FAQ content is duplicated in the /services page component for human-
 // readable rendering; this list is the canonical FAQPage JSON-LD source.

@@ -17,6 +17,9 @@ import {
   HOME_METADATA,
   NOW_METADATA,
   RESUME_METADATA,
+  SERVICES_METADATA,
+  SERVICES_TITLE,
+  SERVICES_DESCRIPTION,
   WRITING_METADATA,
   caseStudyDetailMetadata,
 } from "../../client/src/lib/metadata/routes";
@@ -39,6 +42,25 @@ const sampleStudy: CaseStudy = {
   summary: "Standing up an AI transformation team.",
   tools: ["LangChain", "TypeScript"],
 } as unknown as CaseStudy;
+
+describe("services search metadata", () => {
+  it("keeps the service and primary location in concise search snippets", () => {
+    expect(SERVICES_TITLE.length).toBeLessThanOrEqual(60);
+    expect(SERVICES_TITLE).toContain("Web Design");
+    expect(SERVICES_TITLE).toContain("Seacoast NH");
+    expect(SERVICES_DESCRIPTION.length).toBeLessThanOrEqual(160);
+    expect(SERVICES_DESCRIPTION).toContain("Seacoast NH small businesses");
+    expect(SERVICES_DESCRIPTION).toContain("free discovery call");
+  });
+
+  it("emits the concise title and description in the public services head", () => {
+    const head = renderSsrHead(SERVICES_METADATA);
+    expect(head).toContain(`<title>${SERVICES_TITLE}</title>`);
+    expect(head).toContain(
+      `<meta name="description" content="${SERVICES_DESCRIPTION}"`,
+    );
+  });
+});
 
 describe("seo url helpers", () => {
   it("builds canonical urls on the primary domain", () => {

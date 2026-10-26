@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import fs from "fs";
 import path from "path";
+import { pathToFileURL } from "node:url";
 import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
@@ -9,6 +10,16 @@ import { resolvePageMetadata, resolvePageRoute } from "../client/src/lib/metadat
 import { renderSsrHead } from "../client/src/lib/metadata/renderHead";
 
 const SSR_HEAD_PLACEHOLDER = "<!--ssr-head-->";
+const SSR_BODY_PLACEHOLDER = "<!--ssr-body-->";
+type PageRenderer = (url: string) => string;
+
+export function injectSsrBody(template: string, body: string): string {
+  if (!template.includes(SSR_BODY_PLACEHOLDER)) {
+    throw new Error("HTML template is missing the SSR body placeholder");
+  }
+  // A replacement callback preserves literal $ sequences in article text.
+  return template.replace(SSR_BODY_PLACEHOLDER, () => body);
+}
 
 export function injectSsrHead(template: string, url: string, nonce?: string): string {
   const pathname = url.split("?")[0].split("#")[0] || "/";
@@ -69,7 +80,9 @@ export async function setupVite(app: Express, server: Server) {
       let template = await fs.promises.readFile(clientTemplate, "utf-8");
       template = template.replace(`src="/src/main.tsx"`, `src="/src/main.tsx?v=${nanoid()}"`);
       template = injectSsrHead(template, url, res.locals.cspNonce);
-      const page = await vite.transformIndexHtml(url, template);
+      const transformed = await vite.transformIndexHtml(url, template);
+      const { render } = await vite.ssrLoadModule("/src/entry-server.tsx");
+      const page = injectSsrBody(transformed, render(url));
       res.status(resolvePageRoute(url).status).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
@@ -78,16 +91,19 @@ export async function setupVite(app: Express, server: Server) {
   });
 }
 
-export function serveStatic(app: Express, distPath = path.resolve(import.meta.dirname, "public")) {
+export function serveStatic(
+  app: Express,
+  distPath = path.resolve(import.meta.dirname, "public"),
+  renderPage?: PageRenderer,
+) {
   if (!fs.existsSync(distPath)) {
     throw new Error(
       `Could not find the build directory: ${distPath}, make sure to build the client first`,
     );
   }
 
-  // Don't let express.static serve `index.html` directly — that would skip the
-  // per-route SEO head injection below. All HTML responses must flow through
-  // the catch-all so JS-less crawlers see the right preview.
+  // All HTML responses must flow through the catch-all for route-specific
+  // metadata and the same public content that React hydrates in the browser.
   app.use(express.static(distPath, { index: false }));
 
   const indexPath = path.resolve(distPath, "index.html");
@@ -99,13 +115,23 @@ export function serveStatic(app: Express, distPath = path.resolve(import.meta.di
     return cachedTemplate;
   };
 
-  // fall through to index.html if the file doesn't exist; inject per-route SEO
-  // metadata so JS-less crawlers see the correct preview for every URL.
-  app.use("*", (req: Request, res: Response, next: NextFunction) => {
+  // Load once, inside the request error boundary, so a missing/broken server
+  // bundle produces an explicit error rather than an unhandled rejection.
+  let renderer: Promise<PageRenderer> | undefined;
+  const getRenderer = () =>
+    (renderer ??= renderPage
+      ? Promise.resolve(renderPage)
+      : import(pathToFileURL(path.resolve(import.meta.dirname, "ssr/entry-server.js")).href).then(
+          (module) => module.render as PageRenderer,
+        ));
+
+  app.use("*", async (req: Request, res: Response, next: NextFunction) => {
     try {
       const template = getTemplate();
-      const html = injectSsrHead(template, req.originalUrl || req.url, res.locals.cspNonce);
-      res.status(resolvePageRoute(req.originalUrl || req.url).status).set({ "Content-Type": "text/html" }).end(html);
+      const url = req.originalUrl || req.url;
+      const render = await getRenderer();
+      const html = injectSsrBody(injectSsrHead(template, url, res.locals.cspNonce), render(url));
+      res.status(resolvePageRoute(url).status).set({ "Content-Type": "text/html" }).end(html);
     } catch (err) {
       next(err);
     }

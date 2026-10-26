@@ -1,13 +1,14 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ArrowRight, Home, FileText, Layers } from "lucide-react";
-import { NOT_FOUND_METADATA } from "@/lib/metadata/routes";
+import { resolvePageMetadata } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
 import SectionHeader from "@/components/SectionHeader";
 import FadeIn from "@/components/FadeIn";
 import SignatureMotif from "@/components/SignatureMotif";
 
 export default function NotFound() {
-  usePageSeo(NOT_FOUND_METADATA);
+  const [location] = useLocation();
+  usePageSeo(resolvePageMetadata(location));
 
   return (
     <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 overflow-hidden">
@@ -18,6 +19,7 @@ export default function NotFound() {
             404 · page not found
           </FadeIn>
           <SectionHeader
+            headingLevel={1}
             title="That page isn't here."
             description="Either I moved it, never wrote it, or you followed a link from an older version of the site. The work that is here is just a click away."
           />

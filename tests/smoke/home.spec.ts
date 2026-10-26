@@ -2,6 +2,9 @@ import { test, expect } from "@playwright/test";
 
 test.describe("smoke: home", () => {
   test("renders without console errors and shows hero copy", async ({ page }) => {
+    // Rendering should not depend on counters left by other browser tests.
+    // Telemetry delivery/rate limits are not part of this UI smoke check.
+    await page.route("**/api/vitals", (route) => route.fulfill({ status: 204 }));
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
     page.on("console", (msg) => {

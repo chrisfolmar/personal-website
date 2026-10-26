@@ -1,4 +1,4 @@
-import { memo, createElement, type ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 type FadeInTag =
@@ -24,19 +24,16 @@ interface FadeInProps {
 function FadeIn({ as = "div", className, delay = 0, children }: FadeInProps) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
-    return createElement(as, { className }, children);
-  }
-
   const MotionTag = motion[as];
 
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 12 }}
+      // Essential content must already be visible in server-rendered HTML.
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.45, ease: "easeOut", delay }}
+      transition={{ duration: reduce ? 0 : 0.45, ease: "easeOut", delay: reduce ? 0 : delay }}
     >
       {children}
     </MotionTag>

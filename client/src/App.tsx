@@ -1,4 +1,4 @@
-import { Switch, Route, useLocation } from "wouter";
+import { Router, Switch, Route, useLocation } from "wouter";
 import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -21,9 +21,14 @@ import Resume from "@/pages/resume";
 import WritingIndex from "@/pages/writing";
 import BeliefsPage from "@/pages/beliefs";
 import ServicesPage from "@/pages/services";
-import { initAnalytics, trackPageView } from "@/lib/analytics";
+import { trackPageView } from "@/lib/analytics";
+import { resolvePageRoute } from "@/lib/metadata/routes";
 
-initAnalytics();
+function PublicRoutes() {
+  const [location] = useLocation();
+  if (resolvePageRoute(location).status === 404) return <NotFound />;
+  return <PageRoutes />;
+}
 
 function PageViewTracker() {
   const [location] = useLocation();
@@ -33,36 +38,44 @@ function PageViewTracker() {
   return null;
 }
 
-function App() {
+function PageRoutes() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <ErrorBoundary>
-          <PageViewTracker />
-          <Header />
-          <main>
-            <Switch>
-              <Route path="/" component={HomePage} />
-              <Route path="/about" component={AboutPage} />
-              <Route path="/contact" component={ContactPage} />
-              <Route path="/blog/:id" component={BlogPost} />
-              <Route path="/project/:id" component={ProjectDetail} />
-              <Route path="/case-studies" component={CaseStudies} />
-              <Route path="/case-studies/:slug" component={CaseStudyDetail} />
-              <Route path="/now" component={NowPage} />
-              <Route path="/resume" component={Resume} />
-              <Route path="/writing" component={WritingIndex} />
-              <Route path="/beliefs" component={BeliefsPage} />
-              <Route path="/services" component={ServicesPage} />
-              <Route path="/sitemap" component={Sitemap} />
-              <Route component={NotFound} />
-            </Switch>
-          </main>
-          <Footer />
-          <Toaster />
-        </ErrorBoundary>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <Switch>
+      <Route path="/" component={HomePage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/blog/:id" component={BlogPost} />
+      <Route path="/project/:id" component={ProjectDetail} />
+      <Route path="/case-studies" component={CaseStudies} />
+      <Route path="/case-studies/:slug" component={CaseStudyDetail} />
+      <Route path="/now" component={NowPage} />
+      <Route path="/resume" component={Resume} />
+      <Route path="/writing" component={WritingIndex} />
+      <Route path="/beliefs" component={BeliefsPage} />
+      <Route path="/services" component={ServicesPage} />
+      <Route path="/sitemap" component={Sitemap} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App({ url }: { url?: string }) {
+  return (
+    <Router ssrPath={url}>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <ErrorBoundary>
+            <PageViewTracker />
+            <Header />
+            <main>
+              <PublicRoutes />
+            </main>
+            <Footer />
+            <Toaster />
+          </ErrorBoundary>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </Router>
   );
 }
 

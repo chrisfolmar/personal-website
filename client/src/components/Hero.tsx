@@ -96,27 +96,20 @@ function PortraitFrame() {
 export default function Hero() {
   const reduce = useReducedMotion();
 
-  const copyAnim = reduce
-    ? {}
-    : {
-        initial: { opacity: 0, y: 14 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, ease: "easeOut" },
-      };
+  const copyAnim = {
+    initial: false as const,
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.5, ease: "easeOut" },
+  };
 
-  const portraitAnim = reduce
-    ? {}
-    : {
-        initial: { opacity: 0, y: 18 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.6, ease: "easeOut", delay: 0.1 },
-      };
+  const portraitAnim = {
+    initial: false as const,
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.6, ease: "easeOut", delay: reduce ? 0 : 0.1 },
+  };
 
   return (
-    <section
-      id="home"
-      className="relative pt-24 md:pt-32 pb-20 md:pb-28 overflow-hidden"
-    >
+    <section id="home" className="relative pt-24 md:pt-32 pb-20 md:pb-28 overflow-hidden">
       {/* Signature dotted-grid motif quietly threads through the hero */}
       <SignatureMotif soft />
 
@@ -124,26 +117,20 @@ export default function Hero() {
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
           {/* Portrait — appears first on mobile for immediate human warmth,
               repositioned to the right column on desktop. */}
-          <motion.div
-            className="lg:hidden mb-10 max-w-[320px] mx-auto"
-            {...portraitAnim}
-          >
+          <motion.div className="lg:hidden mb-10 max-w-[320px] mx-auto" {...portraitAnim}>
             <PortraitFrame />
           </motion.div>
 
           <motion.div className="lg:col-span-7" {...copyAnim}>
             <SignatureMotif variant="rule" className="mb-5 max-w-[10rem]" />
-            <div className="text-eyebrow mb-6">
-              Engineering manager at Fullscript
-            </div>
+            <div className="text-eyebrow mb-6">Engineering manager at Fullscript</div>
             <h1 className="text-display text-foreground">
               I help engineering teams achieve more, and the engineers doing the work grow.
             </h1>
             <p className="mt-6 max-w-2xl text-lead">
-              I'm Chris Folmar. I run three engineering teams at Fullscript,
-              modernize the systems behind the business, and put most of my
-              AI energy on the boring problems — so people can get back to
-              the work that actually needs their judgment.
+              I'm Chris Folmar. I run three engineering teams at Fullscript, modernize the systems
+              behind the business, and put most of my AI energy on the boring problems — so people
+              can get back to the work that actually needs their judgment.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3 sm:gap-x-4 sm:gap-y-3">
               <Link
@@ -163,10 +150,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          <motion.div
-            className="hidden lg:block lg:col-span-5"
-            {...portraitAnim}
-          >
+          <motion.div className="hidden lg:block lg:col-span-5" {...portraitAnim}>
             <PortraitFrame />
           </motion.div>
         </div>

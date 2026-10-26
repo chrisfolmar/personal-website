@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import ResponsiveImage, { type ResponsiveImageSource } from "@/components/ResponsiveImage";
 import CaseStudyCard from "@/components/CaseStudyCard";
-import DOMPurify from "dompurify";
+import DOMPurify from "isomorphic-dompurify";
 import { useToast } from "@/hooks/use-toast";
 import FadeIn from "@/components/FadeIn";
 import SectionHeader from "@/components/SectionHeader";
@@ -94,6 +94,10 @@ export default function BlogPost() {
   const postId = params?.id ?? null;
   const { toast } = useToast();
   const [linkCopied, setLinkCopied] = useState(false);
+  const [hasNativeShare, setHasNativeShare] = useState(false);
+  useEffect(() => {
+    setHasNativeShare("share" in navigator);
+  }, []);
 
   const post = blogPosts.find((p) => String(p.id) === postId);
 
@@ -210,8 +214,6 @@ export default function BlogPost() {
     ],
     ALLOWED_ATTR: ["href", "target", "rel", "class", "src", "alt", "width", "height"],
   });
-
-  const hasNativeShare = typeof navigator !== "undefined" && "share" in navigator;
 
   return (
     <article className="pt-28 md:pt-32 pb-20 md:pb-28">

@@ -15,6 +15,9 @@ import {
 import { getBlogPostUrl, PRIMARY_DOMAIN } from "../../client/src/lib/metadata/seo";
 import { renderSsrHead } from "../../client/src/lib/metadata/renderHead";
 import { buildSitemapEntries } from "../../server/sitemap";
+import { render } from "../../client/src/entry-server";
+import { JSDOM } from "jsdom";
+import DOMPurify from "isomorphic-dompurify";
 
 // Exercise the actual development fallback without starting Vite's HMR server.
 vi.mock("vite", async (importOriginal) => ({
@@ -23,6 +26,7 @@ vi.mock("vite", async (importOriginal) => ({
     middlewares: (_req: unknown, _res: unknown, next: () => void) => next(),
     transformIndexHtml: async (_url: string, html: string) => html,
     ssrFixStacktrace: () => {},
+    ssrLoadModule: async () => ({ render }),
   })),
 }));
 vi.mock("../../server/mail-service", () => ({
@@ -32,7 +36,10 @@ vi.mock("../../server/mail-service", () => ({
 const { registerRoutes } = await import("../../server/routes");
 const { serveStatic, setupVite } = await import("../../server/vite");
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "page-routing-"));
-fs.writeFileSync(path.join(fixture, "index.html"), "<html><head><!--ssr-head--></head><body>App</body></html>");
+fs.writeFileSync(
+  path.join(fixture, "index.html"),
+  '<html><head><!--ssr-head--></head><body><div id="root"><!--ssr-body--></div></body></html>',
+);
 fs.writeFileSync(path.join(fixture, "asset.txt"), "static asset");
 afterAll(() => fs.rmSync(fixture, { recursive: true, force: true }));
 
@@ -55,7 +62,7 @@ describe.each(["development", "production"])("%s HTTP page handling", (mode) => 
     app = express();
     const server = await registerRoutes(app);
     if (mode === "development") await setupVite(app, server);
-    else serveStatic(app, fixture);
+    else serveStatic(app, fixture, render);
   });
 
   it("returns 200 for all sitemap pages and other known routes", async () => {
@@ -70,6 +77,48 @@ describe.each(["development", "production"])("%s HTTP page handling", (mode) => 
       const response = await request(app).get(url);
       expect(response.status, url).toBe(200);
       expect(response.text, url).not.toContain("<title>Page Not Found");
+      const dom = new JSDOM(response.text, { url: PRIMARY_DOMAIN });
+      const document = dom.window.document;
+      expect(document.querySelector("#root main h1")?.textContent?.trim(), url).toBeTruthy();
+      expect(document.querySelector("#root header a[href='/services']"), url).not.toBeNull();
+      expect(document.querySelector("#root footer a[href='/sitemap']"), url).not.toBeNull();
+      expect(document.querySelector("#root main")?.textContent?.length, url).toBeGreaterThan(200);
+      expect(document.querySelector("#root [style*='opacity:0']"), url).toBeNull();
+      expect(document.querySelector("#root img.opacity-0"), url).toBeNull();
+      dom.window.close();
+    }
+  });
+
+  it("includes complete local articles, cover images and related links in raw HTML", async () => {
+    for (const post of blogPosts.filter((post) => !post.externalUrl)) {
+      const response = await request(app).get(`/blog/${post.id}`);
+      const dom = new JSDOM(response.text, { url: PRIMARY_DOMAIN });
+      const document = dom.window.document;
+      expect(document.querySelector("h1")?.textContent).toBe(post.title);
+      const expected = new JSDOM(DOMPurify.sanitize(post.content!));
+      expect(document.querySelector(".prose")?.textContent?.trim()).toBe(
+        expected.window.document.body.textContent?.trim(),
+      );
+      expect(document.querySelector("article img")?.getAttribute("src")).toBeTruthy();
+      expect(
+        document.querySelector("article a[href^='/blog/'], article a[href^='/case-studies/']"),
+      ).not.toBeNull();
+      expected.window.close();
+      dom.window.close();
+    }
+  });
+
+  it("renders full case-study sections and a route-specific canonical", async () => {
+    for (const study of caseStudies) {
+      const response = await request(app).get(`/case-studies/${study.slug}/?source=crawler`);
+      const dom = new JSDOM(response.text, { url: PRIMARY_DOMAIN });
+      const document = dom.window.document;
+      expect(document.querySelector("h1")?.textContent).toBe(study.title);
+      expect(document.querySelector("main")?.textContent).toContain(study.summary);
+      expect(document.querySelector("link[rel='canonical']")?.getAttribute("href")).toBe(
+        `${PRIMARY_DOMAIN}/case-studies/${study.slug}`,
+      );
+      dom.window.close();
     }
   });
 
@@ -79,6 +128,7 @@ describe.each(["development", "production"])("%s HTTP page handling", (mode) => 
     expect(response.headers["content-type"]).toContain("text/html");
     expect(response.text).toContain("<title>Page Not Found | Chris Folmar</title>");
     expect(response.text).not.toContain('type="application/ld+json"');
+    expect(response.text).toContain("That page isn");
     expect((await request(app).head(url)).status).toBe(404);
   });
 
@@ -86,7 +136,11 @@ describe.each(["development", "production"])("%s HTTP page handling", (mode) => 
     const external = blogPosts.filter((post) => post.externalUrl);
     expect(external.length).toBeGreaterThan(0);
     for (const post of external) {
-      for (const url of [`/blog/${post.id}`, `/blog/${post.id}/?utm_source=test`, `/blog/${post.id}///`]) {
+      for (const url of [
+        `/blog/${post.id}`,
+        `/blog/${post.id}/?utm_source=test`,
+        `/blog/${post.id}///`,
+      ]) {
         for (const method of ["get", "head"] as const) {
           const response = await request(app)[method](url);
           expect(response.status).toBe(301);

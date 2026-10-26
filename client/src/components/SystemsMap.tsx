@@ -36,9 +36,10 @@ const edges: [NodeId, NodeId][] = [
   ["teams", "systems"],
 ];
 
-const byId: Record<NodeId, Node> = Object.fromEntries(
-  nodes.map((n) => [n.id, n]),
-) as Record<NodeId, Node>;
+const byId: Record<NodeId, Node> = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<
+  NodeId,
+  Node
+>;
 
 export default function SystemsMap() {
   const reduce = useReducedMotion();
@@ -98,18 +99,14 @@ export default function SystemsMap() {
       }
     }
     timers.push(
-      setTimeout(
-        () => setPulseEdgeIdx(-1),
-        startDelay + cycles * (total * stepMs + gapMs),
-      ),
+      setTimeout(() => setPulseEdgeIdx(-1), startDelay + cycles * (total * stepMs + gapMs)),
     );
     return () => {
       timers.forEach(clearTimeout);
     };
   }, [reduce, hasFiredPulse]);
 
-  const isEdgeActive = (a: NodeId, b: NodeId) =>
-    active !== null && (a === active || b === active);
+  const isEdgeActive = (a: NodeId, b: NodeId) => active !== null && (a === active || b === active);
 
   const activeNode = active ? byId[active] : null;
 
@@ -174,11 +171,11 @@ export default function SystemsMap() {
                 stroke={highlighted ? "hsl(var(--marker))" : "hsl(var(--primary))"}
                 strokeOpacity={highlighted ? 0.9 : 0.4}
                 style={{ transition: "stroke 0.35s ease, stroke-opacity 0.35s ease" }}
-                initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-                animate={reduce ? undefined : { pathLength: 1, opacity: highlighted ? 0.9 : 0.4 }}
+                initial={false}
+                animate={{ pathLength: 1, opacity: highlighted ? 0.9 : 0.4 }}
                 transition={{
-                  duration: 0.9,
-                  delay: 0.25 + i * 0.06,
+                  duration: reduce ? 0 : 0.9,
+                  delay: reduce ? 0 : 0.25 + i * 0.06,
                   ease: "easeOut",
                 }}
               />
@@ -193,11 +190,11 @@ export default function SystemsMap() {
             return (
               <motion.g
                 key={n.id}
-                initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-                animate={reduce ? undefined : { opacity: 1, scale: 1 }}
+                initial={false}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{
-                  duration: 0.4,
-                  delay: 0.15 + i * 0.06,
+                  duration: reduce ? 0 : 0.4,
+                  delay: reduce ? 0 : 0.15 + i * 0.06,
                   ease: "easeOut",
                 }}
               >
@@ -262,10 +259,8 @@ export default function SystemsMap() {
       >
         {activeNode ? (
           <span>
-            <span style={{ color: "hsl(var(--marker))" }}>
-              /{activeNode.label.toLowerCase()}
-            </span>{" "}
-            · {activeNode.note}
+            <span style={{ color: "hsl(var(--marker))" }}>/{activeNode.label.toLowerCase()}</span> ·{" "}
+            {activeNode.note}
           </span>
         ) : (
           <span aria-hidden>placeholder</span>

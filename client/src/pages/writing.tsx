@@ -13,6 +13,8 @@ import { devOnlyText, isDev, isPlaceholder } from "@/lib/placeholder";
 
 const ALL_CATEGORIES = "All";
 
+const START_HERE_MIN_POSTS = 7;
+
 export default function WritingIndex() {
   const posts = useMemo(
     () =>
@@ -117,6 +119,12 @@ export default function WritingIndex() {
     });
   };
 
+  // The "Start here" row only earns its place when the chronological
+  // list is long enough that a cold visitor needs help choosing. Below
+  // the threshold it would mostly duplicate the cards directly beneath
+  // it, so it stays hidden and reappears on its own as posts are added.
+  const showStartHere = featuredItems.length > 0 && posts.length >= START_HERE_MIN_POSTS;
+
   const filteredPosts = useMemo(
     () =>
       activeCategory === ALL_CATEGORIES
@@ -154,17 +162,14 @@ export default function WritingIndex() {
           })()}
         </SectionHeader>
 
-        {featuredItems.length > 0 && activeCategory === ALL_CATEGORIES ? (
+        {showStartHere && activeCategory === ALL_CATEGORIES ? (
           <section
             aria-labelledby="writing-start-here"
             className="mb-10 md:mb-12"
             data-testid="writing-start-here"
           >
             <div className="mb-4 flex items-center gap-3">
-              <h2
-                id="writing-start-here"
-                className="text-eyebrow"
-              >
+              <h2 id="writing-start-here" className="text-eyebrow">
                 Start here
               </h2>
               <span className="h-px flex-1 bg-border" aria-hidden />
@@ -234,10 +239,7 @@ export default function WritingIndex() {
         </div>
 
         {filteredPosts.length === 0 ? (
-          <p
-            className="text-sm text-muted-foreground"
-            data-testid="writing-empty-state"
-          >
+          <p className="text-sm text-muted-foreground" data-testid="writing-empty-state">
             No posts in this category yet.
           </p>
         ) : (

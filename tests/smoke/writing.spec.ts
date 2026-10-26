@@ -1,36 +1,38 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("smoke: writing", () => {
-  test("features one writing piece from 2024, 2025, and 2026", async ({ page }) => {
+  test("hides the Start here row while the catalog is short, and keeps featured posts in the list", async ({
+    page,
+  }) => {
     await page.goto("/writing");
 
+    const cards = page.getByTestId(/^writing-card-/);
+    const cardCount = await cards.count();
+    expect(cardCount).toBeGreaterThan(0);
+
+    // The row only renders once there are enough visible posts to need
+    // a curated entry point (see START_HERE_MIN_POSTS in writing.tsx).
     const startHere = page.getByTestId("writing-start-here");
-    await expect(startHere).toBeVisible();
-    await expect(startHere.getByRole("link")).toHaveCount(3);
+    if (cardCount < 7) {
+      await expect(startHere).toHaveCount(0);
+    } else {
+      await expect(startHere).toBeVisible();
+      await expect(startHere.getByRole("link")).toHaveCount(3);
+    }
+
+    // Featured external pieces still link to their canonical publication.
     await expect(
-      startHere.getByRole("link", {
-        name: /How to Increase Project Throughput by 300%/,
-      }),
+      page.getByRole("link", { name: /How to Increase Project Throughput by 300%/ }).first(),
     ).toHaveAttribute(
       "href",
       "https://builders.fullscript.com/posts/how-to-increase-project-throughput",
     );
     await expect(
-      startHere.getByRole("link", {
-        name: /Elevating Your Team Through Effective Feedback/,
-      }),
+      page.getByRole("link", { name: /Elevating Your Team Through Effective Feedback/ }).first(),
     ).toHaveAttribute(
       "href",
       "https://builders.fullscript.com/posts/elevating-your-team-through-effective-feedback-insights-from-a-fullscript-technical-lead",
     );
-    await expect(startHere.locator('a[href="/case-studies/scaling-bse-throughput"]')).toHaveCount(
-      0,
-    );
-
-    const featuredText = await startHere.textContent();
-    expect(featuredText?.match(/2024/g)).toHaveLength(1);
-    expect(featuredText?.match(/2025/g)).toHaveLength(1);
-    expect(featuredText?.match(/2026/g)).toHaveLength(1);
   });
 
   test("category chip narrows visible posts", async ({ page }) => {

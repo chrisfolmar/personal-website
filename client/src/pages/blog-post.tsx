@@ -25,9 +25,31 @@ import type { BlogPost as BlogPostData, LocalBlogPost } from "@/types";
 
 // Map of cover-image paths that have AVIF/WebP/JPEG derivatives generated
 // by `scripts/optimize-images.mjs`. Extend this when new sources are added.
-const COVER_DERIVATIVES: Record<string, string> = {
-  "/images/blog/ai-web-development.png": "/images/blog/ai-web-development",
-  "/images/blog/ai-tools-guide.png": "/images/blog/ai-tools-guide",
+const COVER_DERIVATIVES: Record<string, { base: string; widths: number[] }> = {
+  "/images/blog/ai-web-development.png": {
+    base: "/images/blog/ai-web-development",
+    widths: [800, 1200],
+  },
+  "/images/blog/ai-tools-guide.png": {
+    base: "/images/blog/ai-tools-guide",
+    widths: [800, 1200],
+  },
+  "/images/blog/wordpress-small-business.png": {
+    base: "/images/blog/wordpress-small-business",
+    widths: [480, 800, 1024],
+  },
+  "/images/blog/minimum-cost-approach.png": {
+    base: "/images/blog/minimum-cost-approach",
+    widths: [480, 800, 1024],
+  },
+  "/images/blog/healthcare-websites.png": {
+    base: "/images/blog/healthcare-websites",
+    widths: [480, 800, 1024],
+  },
+  "/images/blog/perfect-balance.png": {
+    base: "/images/blog/perfect-balance",
+    widths: [480, 800, 1024],
+  },
 };
 
 // Images whose important content (title text) sits at the top — use
@@ -51,15 +73,18 @@ interface CoverImage {
 }
 
 function buildCoverImageSources(coverImage: string): CoverImage {
-  const base = COVER_DERIVATIVES[coverImage];
-  if (!base) return { src: coverImage };
+  const derivatives = COVER_DERIVATIVES[coverImage];
+  if (!derivatives) return { src: coverImage };
+  const { base, widths } = derivatives;
+  const srcSet = (format: string) =>
+    widths.map((width) => `${base}-${width}.${format} ${width}w`).join(", ");
   return {
-    src: `${base}-1200.jpg`,
+    src: `${base}-${widths[widths.length - 1]}.jpg`,
     sources: [
-      { type: "image/avif", srcSet: `${base}-800.avif 800w, ${base}-1200.avif 1200w` },
-      { type: "image/webp", srcSet: `${base}-800.webp 800w, ${base}-1200.webp 1200w` },
+      { type: "image/avif", srcSet: srcSet("avif") },
+      { type: "image/webp", srcSet: srcSet("webp") },
     ],
-    srcSet: `${base}-800.jpg 800w, ${base}-1200.jpg 1200w`,
+    srcSet: srcSet("jpg"),
   };
 }
 

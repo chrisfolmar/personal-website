@@ -68,6 +68,20 @@ const TARGETS = [
     namePrefix: "ai-tools-guide",
     outDir: "client/public/images/blog",
   },
+  // Legacy originals live in root public; derivatives belong in Vite's
+  // public directory so both development and production builds include them.
+  ...[
+    "wordpress-small-business",
+    "minimum-cost-approach",
+    "healthcare-websites",
+    "perfect-balance",
+  ].map((name) => ({
+    src: `public/images/blog/${name}.png`,
+    widths: [480, 800, 1024],
+    formats: ["jpg", "webp", "avif"],
+    namePrefix: name,
+    outDir: "client/public/images/blog",
+  })),
 ];
 
 async function processOne(target) {

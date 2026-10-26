@@ -5,7 +5,7 @@ import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
-import { resolvePageMetadata } from "../client/src/lib/metadata/routes";
+import { resolvePageMetadata, resolvePageRoute } from "../client/src/lib/metadata/routes";
 import { renderSsrHead } from "../client/src/lib/metadata/renderHead";
 
 const SSR_HEAD_PLACEHOLDER = "<!--ssr-head-->";
@@ -70,7 +70,7 @@ export async function setupVite(app: Express, server: Server) {
       template = template.replace(`src="/src/main.tsx"`, `src="/src/main.tsx?v=${nanoid()}"`);
       template = injectSsrHead(template, url, res.locals.cspNonce);
       const page = await vite.transformIndexHtml(url, template);
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      res.status(resolvePageRoute(url).status).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -78,9 +78,7 @@ export async function setupVite(app: Express, server: Server) {
   });
 }
 
-export function serveStatic(app: Express) {
-  const distPath = path.resolve(import.meta.dirname, "public");
-
+export function serveStatic(app: Express, distPath = path.resolve(import.meta.dirname, "public")) {
   if (!fs.existsSync(distPath)) {
     throw new Error(
       `Could not find the build directory: ${distPath}, make sure to build the client first`,
@@ -107,7 +105,7 @@ export function serveStatic(app: Express) {
     try {
       const template = getTemplate();
       const html = injectSsrHead(template, req.originalUrl || req.url, res.locals.cspNonce);
-      res.status(200).set({ "Content-Type": "text/html" }).end(html);
+      res.status(resolvePageRoute(req.originalUrl || req.url).status).set({ "Content-Type": "text/html" }).end(html);
     } catch (err) {
       next(err);
     }

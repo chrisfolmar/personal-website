@@ -10,6 +10,7 @@ import {
 } from "./mail-service";
 import { sitemapHandler } from "./sitemap";
 import { log } from "./vite";
+import { resolvePageRoute } from "../client/src/lib/metadata/routes";
 
 // Simple in-memory rate limiter.
 // NOTE: in-memory state means each process has its own counters; not
@@ -205,6 +206,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/vitals", vitalsLimit, buildVitalsHandler());
 
   app.get("/sitemap.xml", sitemapHandler);
+
+  // Run before Vite/static assets and the SPA fallback. GET also handles HEAD,
+  // so crawlers need neither JavaScript nor an HTML page to follow the article.
+  app.get("*", (req, res, next) => {
+    const route = resolvePageRoute(req.path);
+    if (route.status === 301) {
+      return res.redirect(301, route.redirectUrl);
+    }
+    next();
+  });
 
   return createServer(app);
 }

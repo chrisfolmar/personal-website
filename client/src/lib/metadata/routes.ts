@@ -16,6 +16,7 @@ import {
   buildServiceJsonLd,
   buildWebPageJsonLd,
   getCanonicalURL,
+  getBlogPostUrl,
   getPersonSchema,
   getSchemaData,
   getWebsiteSchema,
@@ -132,7 +133,7 @@ export function buildWritingIndexJsonLd(posts: BlogPost[]): JsonLd {
   void AUTHOR_NAME;
 
   const itemListElement = posts.map((post, index) => {
-    const url = getCanonicalURL(`/blog/${post.id}`);
+    const url = getBlogPostUrl(post);
     return {
       "@type": "ListItem",
       position: index + 1,
@@ -315,7 +316,7 @@ export function blogPostMetadata(post: BlogPost): PageSeoOptions {
   return {
     title: `${post.title} | Chris Folmar`,
     description: post.excerpt,
-    path: `/blog/${post.id}`,
+    path: post.externalUrl ?? `/blog/${post.id}`,
     type: "article",
     image: ogImage?.src ?? post.coverImage,
     imageAlt: ogImage?.alt ?? `Cover image for "${post.title}"`,
@@ -355,72 +356,89 @@ export function projectDetailMetadata(
 }
 
 export function caseStudyDetailFallback(slug: string): PageSeoOptions {
-  return { ...CASE_STUDIES_METADATA, path: `/case-studies/${slug}` };
+  return { ...NOT_FOUND_METADATA, path: `/case-studies/${slug}` };
 }
 
 export function blogPostFallback(idSegment: string): PageSeoOptions {
-  return { ...WRITING_METADATA, path: `/blog/${idSegment}` };
+  return { ...NOT_FOUND_METADATA, path: `/blog/${idSegment}` };
 }
 
 export function projectDetailFallback(idSegment: string): PageSeoOptions {
-  return { ...HOME_METADATA, path: `/project/${idSegment}` };
+  return { ...NOT_FOUND_METADATA, path: `/project/${idSegment}` };
+}
+
+export type PageRoute =
+  | { status: 200 | 404; metadata: PageSeoOptions }
+  | { status: 301; metadata: PageSeoOptions; redirectUrl: string };
+
+function page(metadata: PageSeoOptions): PageRoute {
+  return { status: 200, metadata };
 }
 
 /**
- * Resolve per-route SEO metadata for a given URL path. Used both server-side
- * (to inject metadata into the initial HTML response) and client-side (to keep
- * a single source of truth across the two contexts).
+ * Resolve HTTP behavior and metadata together so the SPA fallback cannot
+ * accidentally turn an unknown page into a successful, indexable response.
  */
-export function resolvePageMetadata(rawPath: string): PageSeoOptions {
+export function resolvePageRoute(rawPath: string): PageRoute {
   const noQuery = rawPath.split("?")[0].split("#")[0];
   const trimmed = noQuery.length > 1 ? noQuery.replace(/\/+$/, "") : noQuery;
   const path = trimmed || "/";
 
   switch (path) {
     case "/":
-      return HOME_METADATA;
+      return page(HOME_METADATA);
     case "/about":
-      return ABOUT_METADATA;
+      return page(ABOUT_METADATA);
     case "/contact":
-      return CONTACT_METADATA;
+      return page(CONTACT_METADATA);
     case "/now":
-      return NOW_METADATA;
+      return page(NOW_METADATA);
     case "/resume":
-      return RESUME_METADATA;
+      return page(RESUME_METADATA);
     case "/writing":
-      return WRITING_METADATA;
+      return page(WRITING_METADATA);
     case "/beliefs":
-      return BELIEFS_METADATA;
+      return page(BELIEFS_METADATA);
     case "/case-studies":
-      return CASE_STUDIES_METADATA;
+      return page(CASE_STUDIES_METADATA);
     case "/services":
-      return SERVICES_METADATA;
+      return page(SERVICES_METADATA);
     case "/sitemap":
-      return SITEMAP_METADATA;
+      return page(SITEMAP_METADATA);
   }
 
   const csMatch = path.match(/^\/case-studies\/([^/]+)$/);
   if (csMatch) {
     const study = caseStudies.find((s) => s.slug === csMatch[1]);
-    return study ? caseStudyDetailMetadata(study) : caseStudyDetailFallback(csMatch[1]);
+    return study
+      ? page(caseStudyDetailMetadata(study))
+      : { status: 404, metadata: caseStudyDetailFallback(csMatch[1]) };
   }
 
   const blogMatch = path.match(/^\/blog\/([^/]+)$/);
   if (blogMatch) {
-    const id = Number.parseInt(blogMatch[1], 10);
-    const post = Number.isFinite(id) ? blogPosts.find((p) => p.id === id) : undefined;
-    return post ? blogPostMetadata(post) : blogPostFallback(blogMatch[1]);
+    const post = blogPosts.find((p) => String(p.id) === blogMatch[1]);
+    if (!post) return { status: 404, metadata: blogPostFallback(blogMatch[1]) };
+    const metadata = blogPostMetadata(post);
+    return post.externalUrl
+      ? { status: 301, metadata, redirectUrl: post.externalUrl }
+      : page(metadata);
   }
 
   const projectMatch = path.match(/^\/project\/([^/]+)$/);
   if (projectMatch) {
     const project = findProjectByIdSegment(projectMatch[1]);
     return project
-      ? projectDetailMetadata(projectMatch[1], project)
-      : projectDetailFallback(projectMatch[1]);
+      ? page(projectDetailMetadata(projectMatch[1], project))
+      : { status: 404, metadata: projectDetailFallback(projectMatch[1]) };
   }
 
-  return { ...NOT_FOUND_METADATA, path };
+  return { status: 404, metadata: { ...NOT_FOUND_METADATA, path } };
+}
+
+/** Shared by initial HTML injection and client-side navigation. */
+export function resolvePageMetadata(rawPath: string): PageSeoOptions {
+  return resolvePageRoute(rawPath).metadata;
 }
 
 export { SITE_NAME };

@@ -66,11 +66,11 @@ function buildCoverImageSources(coverImage: string): CoverImage {
 export default function BlogPost() {
   const [, setLocation] = useLocation();
   const params = useParams();
-  const postId = params?.id ? parseInt(params.id) : null;
+  const postId = params?.id ?? null;
   const { toast } = useToast();
   const [linkCopied, setLinkCopied] = useState(false);
 
-  const post = blogPosts.find((p) => p.id === postId);
+  const post = blogPosts.find((p) => String(p.id) === postId);
 
   usePageSeo(
     post
@@ -141,10 +141,8 @@ export default function BlogPost() {
       setLocation("/not-found");
       return;
     }
-    // External posts (e.g. Fullscript Builders Corner) live elsewhere — the
-    // canonical home is the external URL. Direct navigation to the
-    // internal `/blog/:id` route redirects out instead of rendering an
-    // empty page.
+    // Direct requests are permanently redirected by the server. Keep this
+    // for in-app SPA navigation, which does not make a document request.
     if (post.externalUrl) {
       window.location.replace(post.externalUrl);
       return;

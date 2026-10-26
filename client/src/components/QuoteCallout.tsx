@@ -15,7 +15,7 @@ function QuoteCallout({ quote, attribution, role }: QuoteCalloutProps) {
       </p>
       <div className="mt-4 text-sm text-muted-foreground">
         <span className="font-semibold text-foreground">{attribution}</span>
-        {role ? <span> — {role}</span> : null}
+        {role ? <span>, {role}</span> : null}
       </div>
     </FadeIn>
   );

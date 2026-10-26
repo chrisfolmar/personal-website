@@ -19,38 +19,23 @@ interface TimelineItemProps {
   delay?: number;
 }
 
-const EditorialTimelineItem = memo(({
-  title,
-  company,
-  period,
-  description,
-  isLast = false,
-  delay = 0,
-}: TimelineItemProps) => (
-  <FadeIn
-    delay={delay}
-    className={`relative pl-8 ${isLast ? "" : "pb-10"}`}
-  >
-    {!isLast ? (
+const EditorialTimelineItem = memo(
+  ({ title, company, period, description, isLast = false, delay = 0 }: TimelineItemProps) => (
+    <FadeIn delay={delay} className={`relative pl-8 ${isLast ? "" : "pb-10"}`}>
+      {!isLast ? (
+        <span aria-hidden className="absolute left-[7px] top-3 bottom-0 w-px bg-border" />
+      ) : null}
       <span
         aria-hidden
-        className="absolute left-[7px] top-3 bottom-0 w-px bg-border"
+        className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background"
       />
-    ) : null}
-    <span
-      aria-hidden
-      className="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-primary bg-background"
-    />
-    <div className="text-eyebrow mb-1">{period}</div>
-    <h4 className="font-display text-xl font-semibold text-foreground">
-      {title}
-    </h4>
-    <div className="text-sm font-medium text-primary mb-3">{company}</div>
-    <p className="text-[0.975rem] leading-relaxed text-muted-foreground">
-      {description}
-    </p>
-  </FadeIn>
-));
+      <div className="text-eyebrow mb-1">{period}</div>
+      <h4 className="font-display text-xl font-semibold text-foreground">{title}</h4>
+      <div className="text-sm font-medium text-primary mb-3">{company}</div>
+      <p className="text-[0.975rem] leading-relaxed text-muted-foreground">{description}</p>
+    </FadeIn>
+  ),
+);
 EditorialTimelineItem.displayName = "EditorialTimelineItem";
 
 function About() {
@@ -124,51 +109,40 @@ function About() {
 
             <div className="mt-8 space-y-5 text-[0.975rem] leading-relaxed text-muted-foreground">
               <p className="pb-4 border-b border-border">
-                Outside the work: husband to Lauren, brand-new dad,
-                dog-dad to Penny and Belle, lifelong Arsenal fan, on the
-                water when I can be. An instinctive systems thinker who
-                can't help looking for the leverage point in any process —
-                including the ones I run at home.
+                Outside the work: husband to Lauren, brand-new dad, dog-dad to Penny and Belle,
+                lifelong Arsenal fan, on the water when I can be. An instinctive systems thinker who
+                can't help looking for the leverage point in any process, including the ones I run
+                at home.
               </p>
               <p>
-                <strong className="text-foreground">Software Developer.</strong>{" "}
-                I studied Computer Science at the University of Southern Maine
-                and started in 2014 as a Junior Software Developer at
-                Freeport Metrics in Portland, Maine — shipping production
-                code for real customers from day one. That bias toward
-                shipping end-to-end for real people still shapes how I think
-                about software.
+                <strong className="text-foreground">Software Developer.</strong> I studied Computer
+                Science at the University of Southern Maine and started in 2014 as a Junior Software
+                Developer at Freeport Metrics in Portland, Maine, shipping production code for real
+                customers from day one. That bias toward shipping end-to-end for real people still
+                shapes how I think about software.
               </p>
               <p>
-                <strong className="text-foreground">Technical Lead.</strong>{" "}
-                At Emerson Ecologics and then Fullscript the work shifted from
-                writing all the code to helping a group of engineers ship
-                reliably and own their systems. The operating model was
-                always the thing that broke first.
+                <strong className="text-foreground">Technical Lead.</strong> At Emerson Ecologics
+                and then Fullscript the work shifted from writing all the code to helping a group of
+                engineers ship reliably and own their systems. The operating model was always the
+                thing that broke first.
               </p>
               <p>
-                <strong className="text-foreground">Engineering Manager.</strong>{" "}
-                Today I run three globally distributed teams at Fullscript.
-                Less code, more leverage: hiring, coaching, performance,
-                prioritization, and the unglamorous work of making sure the
+                <strong className="text-foreground">Engineering Manager.</strong> Today I run three
+                globally distributed teams at Fullscript. Less code, more leverage: hiring,
+                coaching, performance, prioritization, and the unglamorous work of making sure the
                 right things get done.
               </p>
               <p>
-                <strong className="text-foreground">
-                  Business Systems Leader.
-                </strong>{" "}
-                My remit has expanded from product engineering into the systems
-                behind Fullscript — ERP, WMS, fulfillment, finance,
-                catalog, and customer support.
+                <strong className="text-foreground">Business Systems Leader.</strong> My remit has
+                expanded from product engineering into the systems behind Fullscript: ERP, WMS,
+                fulfillment, finance, catalog, and customer support.
               </p>
               <p>
-                <strong className="text-foreground">
-                  AI Transformation Leader.
-                </strong>{" "}
-                Most of my recent energy has gone into AI-enabled workflows —
-                designing the systems that absorb the repetitive operational
-                drag so the people doing the work can stay on the parts that
-                actually need them.
+                <strong className="text-foreground">AI Transformation Leader.</strong> Most of my
+                recent energy has gone into AI-enabled workflows, designing the systems that absorb
+                the repetitive operational drag so the people doing the work can stay on the parts
+                that actually need them.
               </p>
             </div>
           </FadeIn>

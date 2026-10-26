@@ -8,7 +8,14 @@ import { useToast } from "@/hooks/use-toast";
 import { contact, socials } from "@/lib/data";
 import SectionHeader from "@/components/SectionHeader";
 import FadeIn from "@/components/FadeIn";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -25,42 +32,53 @@ interface ContactResponse {
 }
 
 const formSchema = z.object({
-  name: z.string()
+  name: z
+    .string()
     .min(2, { message: "Name must be at least 2 characters long" })
     .max(50, { message: "Name cannot exceed 50 characters" })
-    .regex(/^[a-zA-Z\s'-]+$/, { message: "Name can only contain letters, spaces, hyphens, and apostrophes" })
-    .refine(val => !/admin|administrator|root|support|help|info|webmaster/i.test(val), {
-      message: "This name contains restricted terms"
+    .regex(/^[a-zA-Z\s'-]+$/, {
+      message: "Name can only contain letters, spaces, hyphens, and apostrophes",
+    })
+    .refine((val) => !/admin|administrator|root|support|help|info|webmaster/i.test(val), {
+      message: "This name contains restricted terms",
     }),
-  email: z.string()
+  email: z
+    .string()
     .email({ message: "Please enter a valid email address" })
     .min(5, { message: "Email address is too short" })
     .max(100, { message: "Email address cannot exceed 100 characters" })
-    .refine(val => !/(example|test|fake|temp)\.com$/i.test(val), {
-      message: "Please use a valid email address"
+    .refine((val) => !/(example|test|fake|temp)\.com$/i.test(val), {
+      message: "Please use a valid email address",
     }),
-  subject: z.string()
+  subject: z
+    .string()
     .min(5, { message: "Subject must be at least 5 characters long" })
     .max(100, { message: "Subject cannot exceed 100 characters" })
-    .refine(val => !/https?:\/\//i.test(val), {
-      message: "URLs are not allowed in the subject"
+    .refine((val) => !/https?:\/\//i.test(val), {
+      message: "URLs are not allowed in the subject",
     }),
-  message: z.string()
+  message: z
+    .string()
     .min(20, { message: "Message must be at least 20 characters long" })
     .max(1000, { message: "Message cannot exceed 1000 characters" })
-    .refine(val => {
-      const urlCount = (val.match(/https?:\/\//g) || []).length;
-      return urlCount <= 2;
-    }, {
-      message: "Too many links in your message"
-    }),
+    .refine(
+      (val) => {
+        const urlCount = (val.match(/https?:\/\//g) || []).length;
+        return urlCount <= 2;
+      },
+      {
+        message: "Too many links in your message",
+      },
+    ),
   website: z.string().max(0, { message: "Bot detected" }).optional(),
   formTime: z.number().optional(),
 });
 
 export default function Contact() {
   const { toast } = useToast();
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'stored' | 'error'>('idle');
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "submitting" | "success" | "stored" | "error"
+  >("idle");
   const formStartTimeRef = useRef<number>(Date.now());
   const [botDetected, setBotDetected] = useState(false);
 
@@ -90,11 +108,11 @@ export default function Contact() {
       return response.json();
     },
     onMutate: () => {
-      setFormStatus('submitting');
+      setFormStatus("submitting");
     },
     onSuccess: (response) => {
       const notificationSent = response.deliveryStatus === "sent";
-      setFormStatus(notificationSent ? 'success' : 'stored');
+      setFormStatus(notificationSent ? "success" : "stored");
       toast({
         title: notificationSent ? "Message sent!" : "Message safely received",
         description: notificationSent
@@ -103,10 +121,10 @@ export default function Contact() {
       });
       form.reset();
       formStartTimeRef.current = Date.now();
-      setTimeout(() => setFormStatus('idle'), 3000);
+      setTimeout(() => setFormStatus("idle"), 3000);
     },
     onError: (error: any) => {
-      setFormStatus('error');
+      setFormStatus("error");
       let errorTitle = "Error sending message";
       let errorDescription = "There was an error sending your message. Please try again.";
 
@@ -129,7 +147,7 @@ export default function Contact() {
         variant: "destructive",
       });
 
-      setTimeout(() => setFormStatus('idle'), 3000);
+      setTimeout(() => setFormStatus("idle"), 3000);
     },
   });
 
@@ -140,7 +158,8 @@ export default function Contact() {
       setBotDetected(true);
       toast({
         title: "Submission blocked",
-        description: "Your submission was flagged by our security system. Please try again more slowly.",
+        description:
+          "Your submission was flagged by our security system. Please try again more slowly.",
         variant: "destructive",
       });
       setTimeout(() => setBotDetected(false), 5000);
@@ -148,9 +167,9 @@ export default function Contact() {
     }
 
     if (data.website && data.website.length > 0) {
-      setFormStatus('success');
+      setFormStatus("success");
       setTimeout(() => {
-        setFormStatus('idle');
+        setFormStatus("idle");
         form.reset();
       }, 3000);
       return;
@@ -249,29 +268,30 @@ export default function Contact() {
                     )}
                   />
 
-                  {formStatus === 'success' && (
+                  {formStatus === "success" && (
                     <Alert className="bg-primary/5 border-primary/30">
                       <CheckCircle2 className="h-4 w-4 text-primary" />
                       <AlertDescription className="text-foreground">
-                        Your message has been sent successfully — I'll get back to you soon.
+                        Your message has been sent successfully. I'll get back to you soon.
                       </AlertDescription>
                     </Alert>
                   )}
 
-                  {formStatus === 'stored' && (
+                  {formStatus === "stored" && (
                     <Alert className="bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800">
                       <CheckCircle2 className="h-4 w-4 text-amber-700 dark:text-amber-400" />
                       <AlertDescription className="text-amber-900 dark:text-amber-200">
-                        Your message was safely saved, but the email notification was not sent.
-                        If your request is urgent, email me directly at{" "}
+                        Your message was safely saved, but the email notification was not sent. If
+                        your request is urgent, email me directly at{" "}
                         <a className="underline font-medium" href={`mailto:${contact.email}`}>
                           {contact.email}
-                        </a>.
+                        </a>
+                        .
                       </AlertDescription>
                     </Alert>
                   )}
 
-                  {formStatus === 'error' && (
+                  {formStatus === "error" && (
                     <Alert variant="destructive">
                       <AlertOctagon className="h-4 w-4" />
                       <AlertDescription>
@@ -292,15 +312,17 @@ export default function Contact() {
                   <Button
                     type="submit"
                     className="w-full"
-                    disabled={mutation.isPending || formStatus === 'success' || formStatus === 'stored'}
+                    disabled={
+                      mutation.isPending || formStatus === "success" || formStatus === "stored"
+                    }
                   >
                     {mutation.isPending
                       ? "Sending…"
-                       : formStatus === 'success'
-                         ? "Message sent"
-                         : formStatus === 'stored'
-                           ? "Message received"
-                        : "Send message"}
+                      : formStatus === "success"
+                        ? "Message sent"
+                        : formStatus === "stored"
+                          ? "Message received"
+                          : "Send message"}
                   </Button>
                 </form>
               </Form>
@@ -341,11 +363,21 @@ export default function Contact() {
                 {socials.map((social) => {
                   let SocialIcon = SiGithub;
                   switch (social.icon) {
-                    case "github": SocialIcon = SiGithub; break;
-                    case "linkedin": SocialIcon = FaLinkedin; break;
-                    case "twitter": SocialIcon = SiX; break;
-                    case "instagram": SocialIcon = SiInstagram; break;
-                    case "fileText": SocialIcon = SiMedium; break;
+                    case "github":
+                      SocialIcon = SiGithub;
+                      break;
+                    case "linkedin":
+                      SocialIcon = FaLinkedin;
+                      break;
+                    case "twitter":
+                      SocialIcon = SiX;
+                      break;
+                    case "instagram":
+                      SocialIcon = SiInstagram;
+                      break;
+                    case "fileText":
+                      SocialIcon = SiMedium;
+                      break;
                   }
                   return (
                     <a

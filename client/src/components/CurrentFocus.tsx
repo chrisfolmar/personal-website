@@ -14,9 +14,8 @@ function CurrentFocus() {
         <FadeIn className="max-w-3xl">
           <div className="text-eyebrow mb-4">Current focus</div>
           <p className="font-display text-2xl md:text-3xl leading-snug text-foreground">
-            Coaching more engineers into senior and lead roles — while we
-            quietly retire the work that was never the best use of our
-            business partners' time.
+            Coaching more engineers into senior and lead roles, while we quietly retire the work
+            that was never the best use of our business partners' time.
           </p>
           <Link
             href="/now"

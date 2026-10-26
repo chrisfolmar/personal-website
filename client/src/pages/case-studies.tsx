@@ -29,7 +29,7 @@ export default function CaseStudies() {
           headingLevel={1}
           eyebrow="Case studies"
           title="The work I keep coming back to."
-          description="Deep dives on the work I'm proudest of — the problem, the change, the systems that came out of it, and the measurable impact."
+          description="Deep dives on the work I'm proudest of: the problem, the change, the systems that came out of it, and the measurable impact."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">

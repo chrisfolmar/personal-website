@@ -5,14 +5,7 @@
 //     two allowed homes; the other is the Team GSD case study summary)
 //   - the operating-model framing is intentionally not used here
 import { useEffect } from "react";
-import {
-  ExternalLink,
-  Mail,
-  MapPin,
-  Briefcase,
-  GraduationCap,
-  Award,
-} from "lucide-react";
+import { ExternalLink, Mail, MapPin, Briefcase, GraduationCap, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { experiences, skills, contact } from "@/lib/data";
 import FadeIn from "@/components/FadeIn";
@@ -55,9 +48,7 @@ function SectionShell({ icon, title, delay = 0, children }: SectionShellProps) {
             {icon}
           </span>
         ) : null}
-        <h2 className="font-display text-2xl font-semibold text-foreground">
-          {title}
-        </h2>
+        <h2 className="font-display text-2xl font-semibold text-foreground">{title}</h2>
       </div>
       {children}
     </FadeIn>
@@ -81,8 +72,8 @@ export default function Resume() {
               <div className="text-eyebrow mb-3">Résumé</div>
               <h1 className="text-display text-foreground">Chris Folmar</h1>
               <p className="mt-3 text-primary font-medium font-display text-lg">
-                Engineering Manager at Fullscript — business systems,
-                AI-enabled operations, three globally distributed teams.
+                Engineering Manager at Fullscript: business systems, AI-enabled operations, three
+                globally distributed teams.
               </p>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -126,14 +117,12 @@ export default function Resume() {
 
           <SectionShell icon={<Award className="h-4 w-4" />} title="Summary">
             <p className="text-[0.975rem] leading-relaxed text-muted-foreground">
-              Engineering Manager with 11+ years of experience scaling teams,
-              modernizing business systems, and embedding AI as a first-class
-              part of how operations run. Currently leads three globally
-              distributed teams at Fullscript supporting Finance, Fulfillment,
-              Customer Support, and Catalog — and owns the AI transformation
-              effort (Team GSD) across five departments. Track record of
-              tripling delivery throughput without adding headcount, cutting
-              system overhead by 40–95%, and growing engineers into senior
+              Engineering Manager with 11+ years of experience scaling teams, modernizing business
+              systems, and embedding AI as a first-class part of how operations run. Currently leads
+              three globally distributed teams at Fullscript supporting Finance, Fulfillment,
+              Customer Support, and Catalog, and owns the AI transformation effort (Team GSD) across
+              five departments. Track record of tripling delivery throughput without adding
+              headcount, cutting system overhead by 40–95%, and growing engineers into senior
               leadership roles.
             </p>
           </SectionShell>
@@ -165,9 +154,7 @@ export default function Resume() {
                     </h3>
                     <span className="text-eyebrow">{exp.period}</span>
                   </div>
-                  <p className="text-sm text-primary font-medium mb-3">
-                    {exp.company}
-                  </p>
+                  <p className="text-sm text-primary font-medium mb-3">{exp.company}</p>
                   <p className="text-[0.975rem] leading-relaxed text-muted-foreground">
                     {exp.description}
                   </p>
@@ -179,14 +166,9 @@ export default function Resume() {
           <SectionShell title="Key skills" delay={0.05}>
             <div className="grid md:grid-cols-2 gap-3">
               {skills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="bg-card border border-border rounded-md p-5"
-                >
+                <div key={skill.name} className="bg-card border border-border rounded-md p-5">
                   <div className="flex items-baseline justify-between mb-2">
-                    <h3 className="font-display font-semibold text-foreground">
-                      {skill.name}
-                    </h3>
+                    <h3 className="font-display font-semibold text-foreground">{skill.name}</h3>
                     {skill.years ? (
                       <span className="text-xs text-muted-foreground tabular-nums">
                         {skill.years}+ yr
@@ -226,18 +208,14 @@ export default function Resume() {
                 <h3 className="font-display font-semibold text-foreground">
                   B.S. Computer Science
                 </h3>
-                <p className="text-sm font-medium text-primary">
-                  University of Southern Maine
-                </p>
+                <p className="text-sm font-medium text-primary">University of Southern Maine</p>
               </div>
               <p className="text-[0.975rem] leading-relaxed text-muted-foreground">
-                Started my career in 2014 as a Junior Software Developer at
-                Freeport Metrics in Portland, Maine. After Freeport, I worked
-                across several engineering roles before joining Emerson
-                Ecologics in 2020 and then Fullscript, where I've grown
-                through IC, technical lead, and engineering management roles.
-                I continue to keep a small freelance shop on the side,
-                primarily serving healthcare professionals and small
+                Started my career in 2014 as a Junior Software Developer at Freeport Metrics in
+                Portland, Maine. After Freeport, I worked across several engineering roles before
+                joining Emerson Ecologics in 2020 and then Fullscript, where I've grown through IC,
+                technical lead, and engineering management roles. I continue to keep a small
+                freelance shop on the side, primarily serving healthcare professionals and small
                 businesses.
               </p>
             </div>
@@ -245,8 +223,7 @@ export default function Resume() {
 
           <FadeIn className="mt-16 pt-8 border-t border-border text-center">
             <p className="text-muted-foreground mb-4">
-              Want to talk about engineering leadership, AI transformation, or
-              just trade notes?
+              Want to talk about engineering leadership, AI transformation, or just trade notes?
             </p>
             <Button asChild size="lg">
               <a href={`mailto:${contact.email}`}>Get in touch</a>

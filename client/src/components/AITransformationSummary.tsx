@@ -24,19 +24,19 @@ import SystemsMap from "./SystemsMap";
 const pillars = [
   {
     label: "Easy Wins",
-    body: "2-3 week committed sprints with a business partner to build an n8n workflow or solution — the weekly reconciliation, the support-triage backlog, the recurring report nobody wants to draft.",
+    body: "2-3 week committed sprints with a business partner to build an n8n workflow or solution: the weekly reconciliation, the support-triage backlog, the recurring report nobody wants to draft.",
   },
   {
     label: "R&D",
-    body: "Two weeks of protected time with a stakeholder to build something real, fast. Check-in at the end of week one. Prototype or lessons learned by the end of week two. The goal isn't production — it's proving the idea is worth continuing or shifting to a more formal initiative.",
+    body: "Two weeks of protected time with a stakeholder to build something real, fast. Check-in at the end of week one. Prototype or lessons learned by the end of week two. The goal isn't production. It's proving the idea is worth continuing or shifting to a more formal initiative.",
   },
   {
     label: "Initiatives",
-    body: "AI-first, cross-functional efforts that connect disparate systems and deliver value you can measure in hours saved. Usually driven by a pain point that touches multiple teams. Sized to ship inside a quarter — not to live on a roadmap forever.",
+    body: "AI-first, cross-functional efforts that connect disparate systems and deliver value you can measure in hours saved. Usually driven by a pain point that touches multiple teams. Sized to ship inside a quarter, not to live on a roadmap forever.",
   },
   {
     label: "Reworks",
-    body: "Workflows worth redesigning end-to-end with AI as a first-class participant — institutional knowledge stitched together in NotebookLM, intake reshaped so the model drafts and a human decides.",
+    body: "Workflows worth redesigning end-to-end with AI as a first-class participant: institutional knowledge stitched together in NotebookLM, intake reshaped so the model drafts and a human decides.",
   },
 ];
 
@@ -58,7 +58,7 @@ function AITransformationSummary() {
             <SectionHeader
               eyebrow="AI Transformation · Team GSD"
               title="Most AI projects fail because the operating model around them is wrong. My work with Team GSD at Fullscript shows how to get it right."
-              description="Team GSD takes the work people shouldn't have to do — the copy/paste, the reconciliation, the one-hundredth version of the same email — and turns it into systems that just run."
+              description="Team GSD takes the work people shouldn't have to do (the copy/paste, the reconciliation, the one-hundredth version of the same email) and turns it into systems that just run."
               className="mb-0"
             />
           </div>
@@ -75,9 +75,7 @@ function AITransformationSummary() {
                 <Sparkles className="h-3 w-3" />
                 {p.label}
               </div>
-              <p className="text-[0.975rem] leading-relaxed text-muted-foreground">
-                {p.body}
-              </p>
+              <p className="text-[0.975rem] leading-relaxed text-muted-foreground">{p.body}</p>
             </FadeIn>
           ))}
         </div>

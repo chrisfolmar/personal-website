@@ -136,7 +136,7 @@ const html = `<!DOCTYPE html>
 
   <div class="middle">
     <h1>Chris<br/><span class="highlight">Folmar</span></h1>
-    <p class="subtitle">Engineering Manager at Fullscript — leading teams, modernizing systems, and putting AI to work on the problems that matter.</p>
+    <p class="subtitle">Engineering Manager at Fullscript. Leading teams, modernizing systems, and putting AI to work on the problems that matter.</p>
   </div>
 
   <div class="footer">

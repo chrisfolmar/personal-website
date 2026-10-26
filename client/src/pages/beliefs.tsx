@@ -52,7 +52,7 @@ const beliefs: Belief[] = [
   },
   {
     title: "Life outside work matters.",
-    body: "I care about doing meaningful work, but I'm also a husband, dad, friend, Arsenal fan, rower, and person trying to be present in a full season of life. The goal isn't just to build better systems at work — it's to build a better life around the work, too.",
+    body: "I care about doing meaningful work, but I'm also a husband, dad, friend, Arsenal fan, rower, and person trying to be present in a full season of life. The goal isn't just to build better systems at work. It's to build a better life around the work, too.",
   },
 ];
 
@@ -63,10 +63,7 @@ export default function BeliefsPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  const visibleBeliefs = useMemo(
-    () => beliefs.filter((b) => isDev || !isPlaceholder(b.body)),
-    [],
-  );
+  const visibleBeliefs = useMemo(() => beliefs.filter((b) => isDev || !isPlaceholder(b.body)), []);
 
   // In production, if no beliefs are filled in yet, render a quiet
   // "coming soon" stub rather than an empty page — the route still
@@ -96,12 +93,7 @@ export default function BeliefsPage() {
         ) : (
           <ol className="space-y-8 md:space-y-10 max-w-3xl list-none">
             {visibleBeliefs.map((b, i) => (
-              <FadeIn
-                as="li"
-                key={i}
-                delay={i * 0.04}
-                className="relative pl-10 md:pl-12"
-              >
+              <FadeIn as="li" key={i} delay={i * 0.04} className="relative pl-10 md:pl-12">
                 <span
                   aria-hidden
                   className="absolute left-0 top-1 font-display text-2xl font-semibold text-muted-foreground tabular-nums"
@@ -111,9 +103,7 @@ export default function BeliefsPage() {
                 <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground leading-snug">
                   {b.title}
                 </h2>
-                <p className="mt-3 text-[1.0rem] leading-relaxed text-foreground/85">
-                  {b.body}
-                </p>
+                <p className="mt-3 text-[1.0rem] leading-relaxed text-foreground/85">{b.body}</p>
               </FadeIn>
             ))}
           </ol>

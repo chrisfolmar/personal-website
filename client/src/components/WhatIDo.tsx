@@ -11,14 +11,14 @@ const principles = [
     key: "workflows",
     title: "Pointing AI at the boring problems",
     description:
-      "Pick the workflows where AI does real work — not demos — and ship them in days, not quarters, so people get an hour of their day back.",
+      "Pick the workflows where AI does real work, not demos, and ship them in days, not quarters, so people get an hour of their day back.",
     icon: <Workflow className="h-5 w-5" />,
   },
   {
     key: "teams",
     title: "Scaling engineering teams",
     description:
-      "Help globally distributed engineering teams ship more without adding headcount — by fixing the operating model, not the people.",
+      "Help globally distributed engineering teams ship more without adding headcount, by fixing the operating model, not the people.",
     icon: <Users className="h-5 w-5" />,
   },
   {
@@ -41,10 +41,7 @@ function WhatIDo() {
   return (
     <section id="what-i-do" className="py-20 md:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="What I do"
-          title="What I'm useful for."
-        />
+        <SectionHeader eyebrow="What I do" title="What I'm useful for." />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {principles.map((p, i) => (

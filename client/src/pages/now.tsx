@@ -8,13 +8,7 @@ import SectionHeader from "@/components/SectionHeader";
 import FadeIn from "@/components/FadeIn";
 import { NOW_METADATA } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
-import {
-  DevOnly,
-  PlaceholderBadge,
-  devOnlyText,
-  isDev,
-  isPlaceholder,
-} from "@/lib/placeholder";
+import { DevOnly, PlaceholderBadge, devOnlyText, isDev, isPlaceholder } from "@/lib/placeholder";
 
 interface FocusItem {
   icon: React.ReactNode;
@@ -31,7 +25,7 @@ const focusAreas: FocusItem[] = [
   {
     icon: <Sparkles className="h-4 w-4" />,
     title: "Team GSD & AI transformation",
-    body: "One of the more energizing threads right now is Team GSD — the cross-functional effort putting AI to work inside Fullscript's day-to-day operations. We're past the phase of proving the concept and into the phase of making it stick: standards, ownership, and the next generation of reworks.",
+    body: "One of the more energizing threads right now is Team GSD, the cross-functional effort putting AI to work inside Fullscript's day-to-day operations. We're past the phase of proving the concept and into the phase of making it stick: standards, ownership, and the next generation of reworks.",
   },
   {
     icon: <Briefcase className="h-4 w-4" />,
@@ -62,11 +56,11 @@ const currentlyReading: MicroItem[] = [
   },
   {
     title: "The Motivation Manifesto, Brendon Burchard",
-    body: "Continuing to sharpen my ability to foster and manifest intrinsic motivation — in myself and in the people I lead.",
+    body: "Continuing to sharpen my ability to foster and manifest intrinsic motivation, in myself and in the people I lead.",
   },
   {
-    title: "An Elegant Puzzle — Systems of Engineering Management, Will Larson",
-    body: "Career-oriented learning around the craft of engineering leadership — the structural problems that come with scale.",
+    title: "An Elegant Puzzle: Systems of Engineering Management, Will Larson",
+    body: "Career-oriented learning around the craft of engineering leadership, especially the structural problems that come with scale.",
   },
   {
     title: "The Overthinker's Guide to Making Decisions, Joseph Nguyen",
@@ -77,7 +71,7 @@ const currentlyReading: MicroItem[] = [
 const currentlyUsing: MicroItem[] = [
   {
     title: "Ruby on Rails, React, GraphQL",
-    body: "The Fullscript engineering ecosystem — still close enough to the stack to make grounded decisions.",
+    body: "The Fullscript engineering ecosystem. Still close enough to the stack to make grounded decisions.",
   },
   {
     title: "Linear",
@@ -104,7 +98,7 @@ const recentlyChangedMyMind: MicroItem[] = [
   },
   {
     title: "Documentation isn't a support artifact",
-    body: "I used to think documentation was mostly a support artifact. I now think it's part of the system — one of the main ways teams scale context and make better decisions.",
+    body: "I used to think documentation was mostly a support artifact. I now think it's part of the system, one of the main ways teams scale context and make better decisions.",
   },
   {
     title: "Technical leverage isn't only about better code",
@@ -129,19 +123,11 @@ function MicroSection({
 }) {
   const visible = items.filter((i) => isDev || !isPlaceholder(i.body));
   if (visible.length === 0 && !isDev) return null;
-  const hasPlaceholder = items.some(
-    (i) => isPlaceholder(i.title) || isPlaceholder(i.body),
-  );
+  const hasPlaceholder = items.some((i) => isPlaceholder(i.title) || isPlaceholder(i.body));
 
   return (
     <section className="mt-16 md:mt-20 max-w-5xl" data-testid={testId}>
-      <SectionHeader
-        eyebrow={eyebrow}
-        title={title}
-        description={blurb}
-        size="sub"
-        icon={icon}
-      />
+      <SectionHeader eyebrow={eyebrow} title={title} description={blurb} size="sub" icon={icon} />
       {hasPlaceholder && (
         <DevOnly>
           <div className="mb-5">
@@ -298,7 +284,7 @@ export default function NowPage() {
         <MicroSection
           eyebrow="Currently using"
           title="The tools I'm actually leaning on."
-          blurb="Specific over generic — the workflows and tools I'm getting real leverage from right now."
+          blurb="Specific over generic: the workflows and tools I'm getting real leverage from right now."
           icon={<Wrench className="h-4 w-4" />}
           items={currentlyUsing}
           testId="now-using"
@@ -314,8 +300,8 @@ export default function NowPage() {
         />
 
         <FadeIn className="mt-16 text-sm text-muted-foreground max-w-3xl">
-          This page changes as my focus changes. If we've talked recently and
-          something here looks stale, that's on me — feel free to nudge.
+          This page changes as my focus changes. If we've talked recently and something here looks
+          stale, that's on me. Feel free to nudge.
         </FadeIn>
       </div>
     </div>

@@ -71,7 +71,7 @@ export const HOME_METADATA: SitemapPageSeoOptions = {
 
 export const ABOUT_TITLE = "About | Chris Folmar";
 export const ABOUT_DESCRIPTION =
-  "About Chris Folmar — career arc from software developer to engineering manager, with a focus on operating-model design, business systems, and AI-enabled workflows.";
+  "About Chris Folmar: career arc from software developer to engineering manager, with a focus on operating-model design, business systems, and AI-enabled workflows.";
 export const ABOUT_METADATA: SitemapPageSeoOptions = {
   title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
@@ -84,7 +84,7 @@ export const ABOUT_METADATA: SitemapPageSeoOptions = {
 
 export const CONTACT_TITLE = "Contact | Chris Folmar";
 export const CONTACT_DESCRIPTION =
-  "Get in touch with Chris Folmar — engineering leadership, AI transformation, business systems, or anything in between.";
+  "Get in touch with Chris Folmar about engineering leadership, AI transformation, business systems, or anything in between.";
 export const CONTACT_METADATA: SitemapPageSeoOptions = {
   title: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
@@ -96,7 +96,7 @@ export const CONTACT_METADATA: SitemapPageSeoOptions = {
 
 export const NOW_TITLE = "Now | Chris Folmar";
 export const NOW_DESCRIPTION =
-  "What Chris Folmar is focused on right now — Team GSD, AI-enabled workflows, engineering leadership, and life as a new dad.";
+  "What Chris Folmar is focused on right now: Team GSD, AI-enabled workflows, engineering leadership, and life as a new dad.";
 export const NOW_METADATA: SitemapPageSeoOptions = {
   title: NOW_TITLE,
   description: NOW_DESCRIPTION,
@@ -108,7 +108,7 @@ export const NOW_METADATA: SitemapPageSeoOptions = {
 
 export const RESUME_TITLE = "Resume | Chris Folmar";
 export const RESUME_DESCRIPTION =
-  "Chris Folmar's resume — Engineering Manager, AI Transformation Leader, and Business Systems Engineering Lead.";
+  "Chris Folmar's resume: Engineering Manager, AI Transformation Leader, and Business Systems Engineering Lead.";
 export const RESUME_METADATA: SitemapPageSeoOptions = {
   title: RESUME_TITLE,
   description: RESUME_DESCRIPTION,
@@ -185,7 +185,7 @@ export const WRITING_METADATA: SitemapPageSeoOptions = {
 
 export const BELIEFS_TITLE = "Things I Believe | Chris Folmar";
 export const BELIEFS_DESCRIPTION =
-  "A short, dated set of opinions Chris Folmar currently holds about engineering, operations, and how teams ship — updatable, and open to disagreement.";
+  "A short, dated set of opinions Chris Folmar currently holds about engineering, operations, and how teams ship. Updatable, and open to disagreement.";
 export const BELIEFS_METADATA: SitemapPageSeoOptions = {
   title: BELIEFS_TITLE,
   description: BELIEFS_DESCRIPTION,
@@ -195,8 +195,7 @@ export const BELIEFS_METADATA: SitemapPageSeoOptions = {
   jsonLdId: "beliefs-jsonld",
 };
 
-export const SERVICES_TITLE =
-  "Small Business Web Design in Seacoast NH | Chris Folmar";
+export const SERVICES_TITLE = "Small Business Web Design in Seacoast NH | Chris Folmar";
 export const SERVICES_DESCRIPTION =
   "Fast, accessible websites for Seacoast NH small businesses, built and supported by Chris Folmar. Get in touch to book a free discovery call.";
 
@@ -207,12 +206,12 @@ const SERVICES_FAQ: Array<{ question: string; answer: string }> = [
   {
     question: "Where do you work? Do you take clients outside the Seacoast?",
     answer:
-      "I'm based in Durham, NH and most engagements are in the Seacoast NH, Southern Maine, and North Shore Massachusetts region — close enough that we can meet in person at least once if it's useful. Outside that region I'll consider it case by case, but local is the default.",
+      "I'm based in Durham, NH and most engagements are in the Seacoast NH, Southern Maine, and North Shore Massachusetts region, close enough that we can meet in person at least once if it's useful. Outside that region I'll consider it case by case, but local is the default.",
   },
   {
     question: "What kinds of businesses do you build sites for?",
     answer:
-      "Mostly small local businesses — restaurants, private-practice therapists, trades, and the occasional retail or service shop. The common thread is owners who want a website that genuinely helps them get customers, not a brochure that sits there.",
+      "Mostly small local businesses: restaurants, private-practice therapists, trades, and the occasional retail or service shop. The common thread is owners who want a website that genuinely helps them get customers, not a brochure that sits there.",
   },
   {
     question: "Do you build on WordPress?",
@@ -227,7 +226,7 @@ const SERVICES_FAQ: Array<{ question: string; answer: string }> = [
   {
     question: "Why hire you instead of Squarespace or a template?",
     answer:
-      "If a template gets you 80% of the way there, use it — I'll tell you that on the call. You hire me when the template version isn't quite right: you need faster pages, a custom booking or menu flow, real accessibility, or you've tried the DIY route and it's not converting. I've been shipping production websites since 2014 and run engineering teams for a living, so the work is held to a real standard.",
+      "If a template gets you 80% of the way there, use it. I'll tell you that on the call. You hire me when the template version isn't quite right: you need faster pages, a custom booking or menu flow, real accessibility, or you've tried the DIY route and it's not converting. I've been shipping production websites since 2014 and run engineering teams for a living, so the work is held to a real standard.",
   },
   {
     question: "How do I get started?",
@@ -252,12 +251,12 @@ export const SERVICES_METADATA: SitemapPageSeoOptions = {
         {
           name: "Restaurant websites",
           description:
-            "Modern, fast websites for independent restaurants and cafés — menu management, reservations, ordering, and a solid technical foundation built in.",
+            "Modern, fast websites for independent restaurants and cafés, with menu management, reservations, ordering, and a solid technical foundation built in.",
         },
         {
           name: "Therapist and private-practice websites",
           description:
-            "Calm, accessible websites for therapists and small private practices — specialties, intake, fees, and a low-friction contact path.",
+            "Calm, accessible websites for therapists and small private practices, covering specialties, intake, fees, and a low-friction contact path.",
         },
         {
           name: "Small business websites",
@@ -338,10 +337,7 @@ export function findProjectByIdSegment(idSegment: string): Project | undefined {
   return projects.find((project) => projectIdSegment(project) === idSegment);
 }
 
-export function projectDetailMetadata(
-  idSegment: string,
-  project: Project,
-): PageSeoOptions {
+export function projectDetailMetadata(idSegment: string, project: Project): PageSeoOptions {
   const path = `/project/${idSegment}`;
   return {
     title: `${project.title} | Chris Folmar`,

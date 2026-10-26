@@ -129,7 +129,7 @@ export default function Hero() {
             </h1>
             <p className="mt-6 max-w-2xl text-lead">
               I'm Chris Folmar. I run three engineering teams at Fullscript, modernize the systems
-              behind the business, and put most of my AI energy on the boring problems — so people
+              behind the business, and put most of my AI energy on the boring problems, so people
               can get back to the work that actually needs their judgment.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3 sm:gap-x-4 sm:gap-y-3">

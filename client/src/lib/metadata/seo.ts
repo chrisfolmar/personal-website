@@ -5,19 +5,19 @@
 
 import type { BlogPost, CaseStudy, Project } from "@/types";
 
-export const PRIMARY_DOMAIN = 'https://chrisfolmar.com';
-export const ALTERNATE_DOMAIN = 'https://cfolmar.com';
-export const SITE_NAME = 'Chris Folmar';
-export const TWITTER_HANDLE = '@fomy';
-export const AUTHOR_NAME = 'Chris Folmar';
+export const PRIMARY_DOMAIN = "https://chrisfolmar.com";
+export const ALTERNATE_DOMAIN = "https://cfolmar.com";
+export const SITE_NAME = "Chris Folmar";
+export const TWITTER_HANDLE = "@fomy";
+export const AUTHOR_NAME = "Chris Folmar";
 
 /**
  * Default Open Graph / Twitter card image used when a page does not
  * supply its own. 1200x630, branded with the site identity.
  */
-export const DEFAULT_OG_IMAGE = '/og-default.png';
+export const DEFAULT_OG_IMAGE = "/og-default.png";
 export const DEFAULT_OG_IMAGE_ALT =
-  'Chris Folmar — Engineering Manager and AI Transformation Leader';
+  "Chris Folmar, Engineering Manager and AI Transformation Leader";
 
 /**
  * Map of case study slug -> social preview image. Optional; case study
@@ -26,19 +26,19 @@ export const DEFAULT_OG_IMAGE_ALT =
 export const CASE_STUDY_IMAGES: Record<string, { src: string; alt: string }> = {
   "scaling-bse-throughput": {
     src: "/og/case-studies/scaling-bse-throughput.png",
-    alt: "Case study — Scaling BSE Project Throughput by ~300%",
+    alt: "Case study: Scaling BSE Project Throughput by ~300%",
   },
   "asana-async-information-flow": {
     src: "/og/case-studies/asana-async-information-flow.png",
-    alt: "Case study — Building Asynchronous Information Flow with Asana",
+    alt: "Case study: Building Asynchronous Information Flow with Asana",
   },
   "erp-wms-modernization": {
     src: "/og/case-studies/erp-wms-modernization.png",
-    alt: "Case study — Business Systems & ERP/WMS Modernization",
+    alt: "Case study: Business Systems & ERP/WMS Modernization",
   },
   "team-gsd-ai-transformation": {
     src: "/og/case-studies/team-gsd-ai-transformation.png",
-    alt: "Case study — Team GSD AI Transformation",
+    alt: "Case study: Team GSD AI Transformation",
   },
 };
 
@@ -50,25 +50,22 @@ export const CASE_STUDY_IMAGES: Record<string, { src: string; alt: string }> = {
 export const BLOG_IMAGES: Record<number, { src: string; alt: string }> = {
   5: {
     src: "/og/blog/5.png",
-    alt: "Article — Embedding AI into How an Org Actually Operates",
+    alt: "Article: Embedding AI into How an Org Actually Operates",
   },
   6: {
     src: "/og/blog/6.png",
-    alt: "Article — Systems Thinking for Engineering Leaders",
+    alt: "Article: Systems Thinking for Engineering Leaders",
   },
   8: {
     src: "/og/blog/8.png",
-    alt: "Article — Why I Stopped Recommending WordPress",
+    alt: "Article: Why I Stopped Recommending WordPress",
   },
 };
 
 /**
  * List of all domains associated with this website
  */
-export const ALL_DOMAINS = [
-  PRIMARY_DOMAIN,
-  ALTERNATE_DOMAIN,
-];
+export const ALL_DOMAINS = [PRIMARY_DOMAIN, ALTERNATE_DOMAIN];
 
 /**
  * Generate an absolute URL for use in meta tags
@@ -77,12 +74,12 @@ export const ALL_DOMAINS = [
  * @returns The absolute URL
  */
 export function getAbsoluteURL(path: string, domain: string = PRIMARY_DOMAIN): string {
-  if (path.startsWith('http')) {
+  if (path.startsWith("http")) {
     return path;
   }
-  
+
   // Remove leading slash if present
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
   return `${domain}/${cleanPath}`;
 }
 
@@ -91,7 +88,7 @@ export function getAbsoluteURL(path: string, domain: string = PRIMARY_DOMAIN): s
  * @param path - The path for which to generate a canonical URL
  * @returns The canonical URL
  */
-export function getCanonicalURL(path: string = ''): string {
+export function getCanonicalURL(path: string = ""): string {
   return getAbsoluteURL(path, PRIMARY_DOMAIN);
 }
 
@@ -100,8 +97,8 @@ export function getCanonicalURL(path: string = ''): string {
  * @param path - The path for which to generate alternate URLs
  * @returns Array of alternate URLs
  */
-export function getAlternateURLs(path: string = ''): string[] {
-  return ALL_DOMAINS.map(domain => getAbsoluteURL(path, domain));
+export function getAlternateURLs(path: string = ""): string[] {
+  return ALL_DOMAINS.map((domain) => getAbsoluteURL(path, domain));
 }
 
 /**
@@ -112,9 +109,9 @@ export function getAlternateURLs(path: string = ''): string[] {
  */
 export function getSchemaData(type: string, data: Record<string, any>) {
   return {
-    '@context': 'https://schema.org',
-    '@type': type,
-    ...data
+    "@context": "https://schema.org",
+    "@type": type,
+    ...data,
   };
 }
 
@@ -459,41 +456,42 @@ export function buildProjectJsonLd(path: string, project: Project) {
  * Reword instead of recycling those lines.
  */
 export const DEFAULT_METADATA = {
-  title: 'Chris Folmar — Engineering Manager & AI Transformation Leader',
-  description: 'Chris Folmar is an engineering manager at Fullscript, leading three teams, modernizing the systems behind the business, and putting AI to work on the boring problems first. Case studies, writing, résumé, and what he is focused on right now.',
-  image: '/cf-favicon.png',
-  twitterHandle: '@fomy',
+  title: "Chris Folmar | Engineering Manager & AI Transformation Leader",
+  description:
+    "Chris Folmar is an engineering manager at Fullscript, leading three teams, modernizing the systems behind the business, and putting AI to work on the boring problems first. Case studies, writing, résumé, and what he is focused on right now.",
+  image: "/cf-favicon.png",
+  twitterHandle: "@fomy",
   keywords: [
-    'Chris Folmar',
-    'Software Engineering Manager',
-    'Technical Leader',
-    'Full Stack Developer',
-    'JavaScript Developer',
-    'TypeScript Developer',
-    'React Developer',
-    'Angular Developer',
-    'Web Developer',
-    'Team Leadership',
-    'Engineering Management',
-    'AI Implementation',
-    'System Architecture',
-    'Project Management',
+    "Chris Folmar",
+    "Software Engineering Manager",
+    "Technical Leader",
+    "Full Stack Developer",
+    "JavaScript Developer",
+    "TypeScript Developer",
+    "React Developer",
+    "Angular Developer",
+    "Web Developer",
+    "Team Leadership",
+    "Engineering Management",
+    "AI Implementation",
+    "System Architecture",
+    "Project Management",
     // Local / freelance keywords — the freelance shop builds modern
     // websites for restaurants and therapists across the Seacoast NH,
     // Southern ME, and North Shore MA region. See /services for the
     // full landing page.
-    'Freelance Web Developer',
-    'Small Business Website',
-    'Restaurant Website',
-    'Therapist Website',
-    'Web Designer Seacoast NH',
-    'Web Designer Portsmouth NH',
-    'Web Designer Dover NH',
-    'Web Designer Durham NH',
-    'Web Designer Southern Maine',
-    'Web Designer Portland ME',
-    'Web Designer Kittery ME',
-    'Web Designer North Shore MA',
-    'Web Designer Newburyport MA',
-  ]
+    "Freelance Web Developer",
+    "Small Business Website",
+    "Restaurant Website",
+    "Therapist Website",
+    "Web Designer Seacoast NH",
+    "Web Designer Portsmouth NH",
+    "Web Designer Dover NH",
+    "Web Designer Durham NH",
+    "Web Designer Southern Maine",
+    "Web Designer Portland ME",
+    "Web Designer Kittery ME",
+    "Web Designer North Shore MA",
+    "Web Designer Newburyport MA",
+  ],
 };

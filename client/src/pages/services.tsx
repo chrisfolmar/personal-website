@@ -46,15 +46,15 @@ const offerings: Offering[] = [
   },
   {
     title: "A site that loads fast and reads clearly",
-    body: "Built on modern, lightweight tooling — not a WordPress install with twelve plugins. Pages are fast on a phone over cellular, look correct on every screen size, and stay out of the way of the thing you actually sell.",
+    body: "Built on modern, lightweight tooling, not a WordPress install with twelve plugins. Pages are fast on a phone over cellular, look correct on every screen size, and stay out of the way of the thing you actually sell.",
   },
   {
     title: "A solid technical foundation",
-    body: "Semantic HTML, proper schema markup, accessible by default, and the on-page structure search engines and screen readers both expect. I don't sell ongoing SEO or pretend to be a marketing agency — but the site you get is built so it isn't fighting you when you do that work.",
+    body: "Semantic HTML, proper schema markup, accessible by default, and the on-page structure search engines and screen readers both expect. I don't sell ongoing SEO or pretend to be a marketing agency, but the site you get is built so it isn't fighting you when you do that work.",
   },
   {
     title: "Owned by you, handed off cleanly",
-    body: "You get the keys when we're done — domain, hosting, content, everything. No vendor lock-in. I'm available for ongoing changes if you want them, but you're never trapped.",
+    body: "You get the keys when we're done: domain, hosting, content, everything. No vendor lock-in. I'm available for ongoing changes if you want them, but you're never trapped.",
   },
 ];
 
@@ -62,12 +62,12 @@ const faqs: Array<{ question: string; answer: string }> = [
   {
     question: "Where do you work? Do you take clients outside the Seacoast?",
     answer:
-      "I'm based in Durham, NH and most engagements are in the Seacoast NH, Southern Maine, and North Shore Massachusetts region — close enough that we can meet in person at least once if it's useful. Outside that region I'll consider it case by case, but local is the default.",
+      "I'm based in Durham, NH and most engagements are in the Seacoast NH, Southern Maine, and North Shore Massachusetts region, close enough that we can meet in person at least once if it's useful. Outside that region I'll consider it case by case, but local is the default.",
   },
   {
     question: "What kinds of businesses do you build sites for?",
     answer:
-      "Mostly small local businesses — restaurants, private-practice therapists, trades, and the occasional retail or service shop. The common thread is owners who want a website that genuinely helps them get customers, not a brochure that sits there.",
+      "Mostly small local businesses: restaurants, private-practice therapists, trades, and the occasional retail or service shop. The common thread is owners who want a website that genuinely helps them get customers, not a brochure that sits there.",
   },
   {
     question: "Do you build on WordPress?",
@@ -82,7 +82,7 @@ const faqs: Array<{ question: string; answer: string }> = [
   {
     question: "Why hire you instead of Squarespace or a template?",
     answer:
-      "If a template gets you 80% of the way there, use it — I'll tell you that on the call. You hire me when the template version isn't quite right: you need faster pages, a custom booking or menu flow, real accessibility, or you've tried the DIY route and it's not converting. I've been shipping production websites since 2014, so the work is held to a real standard.",
+      "If a template gets you 80% of the way there, use it. I'll tell you that on the call. You hire me when the template version isn't quite right: you need faster pages, a custom booking or menu flow, real accessibility, or you've tried the DIY route and it's not converting. I've been shipping production websites since 2014, so the work is held to a real standard.",
   },
   {
     question: "How do I get started?",
@@ -127,7 +127,7 @@ export default function ServicesPage() {
           <SectionHeader
             eyebrow="What you get"
             title="A website that earns its keep."
-            description="Every engagement is scoped to the business — but the underlying standard is the same."
+            description="Every engagement is scoped to the business, but the underlying standard is the same."
             size="sub"
             icon={<Sparkles className="h-4 w-4" />}
           />
@@ -142,9 +142,7 @@ export default function ServicesPage() {
                 delay={i * 0.04}
                 className="bg-card border border-border rounded-md p-6 md:p-7"
               >
-                <h4 className="font-display text-lg font-semibold text-foreground">
-                  {o.title}
-                </h4>
+                <h4 className="font-display text-lg font-semibold text-foreground">{o.title}</h4>
                 <p className="mt-3 text-[0.975rem] leading-relaxed text-muted-foreground">
                   {o.body}
                 </p>
@@ -158,7 +156,7 @@ export default function ServicesPage() {
           <SectionHeader
             eyebrow="Who I work with"
             title="Two patterns I'm especially useful for."
-            description="Most of my freelance work falls into one of these two shapes. The examples below lean on restaurants and therapists because that's where I've shipped the most — but the patterns apply to any small business that fits the shape."
+            description="Most of my freelance work falls into one of these two shapes. The examples below lean on restaurants and therapists because that's where I've shipped the most, but the patterns apply to any small business that fits the shape."
             size="sub"
             icon={<Code2 className="h-4 w-4" />}
           />
@@ -172,28 +170,30 @@ export default function ServicesPage() {
                 Businesses customers visit in person.
               </h4>
               <p className="mt-3 text-[0.975rem] leading-relaxed text-muted-foreground">
-                Restaurants, cafés, breweries, shops, salons, studios,
-                trades — anywhere customers decide on their phone whether
-                to walk in or call. Menus, hours, location, parking, and
-                booking surfaced where new customers actually look. Real
-                reservation, ordering, or scheduling flows that don't dump
-                people onto a third-party site that hides your brand.
-                Built for the Friday-night phone search, not for a
-                desktop in 2009.
+                Restaurants, cafés, breweries, shops, salons, studios, trades. Anywhere customers
+                decide on their phone whether to walk in or call. Menus, hours, location, parking,
+                and booking surfaced where new customers actually look. Real reservation, ordering,
+                or scheduling flows that don't dump people onto a third-party site that hides your
+                brand. Built for the Friday-night phone search, not for a desktop in 2009.
               </p>
               <p className="mt-4 text-sm text-muted-foreground">
                 Earlier WordPress work (not the stack I offer today):
               </p>
               <ul className="mt-2 space-y-2">
-                {projects.filter((project) =>
-                  project.tags.some((tag) => tag === "Food & Beverage" || tag === "Hospitality"),
-                ).map((project) => (
-                  <li key={project.title}>
-                    <Link href={`/project/${projectIdSegment(project)}`} className="text-primary underline underline-offset-4">
-                      {project.title}
-                    </Link>
-                  </li>
-                ))}
+                {projects
+                  .filter((project) =>
+                    project.tags.some((tag) => tag === "Food & Beverage" || tag === "Hospitality"),
+                  )
+                  .map((project) => (
+                    <li key={project.title}>
+                      <Link
+                        href={`/project/${projectIdSegment(project)}`}
+                        className="text-primary underline underline-offset-4"
+                      >
+                        {project.title}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </FadeIn>
             <FadeIn delay={0.04} className="bg-card border border-border rounded-md p-6 md:p-7">
@@ -202,38 +202,38 @@ export default function ServicesPage() {
                 Businesses people choose carefully.
               </h4>
               <p className="mt-3 text-[0.975rem] leading-relaxed text-muted-foreground">
-                Therapists, lawyers, accountants, coaches, consultants,
-                tutors, healthcare practitioners — anyone whose work
-                starts with the client deciding to trust you. A site
-                that clearly answers what you do, who you do it for, how
-                an engagement starts, what it costs, and how to get in
-                touch without friction. Accessible by default.
+                Therapists, lawyers, accountants, coaches, consultants, tutors, healthcare
+                practitioners. Anyone whose work starts with the client deciding to trust you. A
+                site that clearly answers what you do, who you do it for, how an engagement starts,
+                what it costs, and how to get in touch without friction. Accessible by default.
               </p>
               <p className="mt-4 text-sm text-muted-foreground">
                 Earlier WordPress work (not the stack I offer today):
               </p>
               <ul className="mt-2 space-y-2">
-                {projects.filter((project) => project.tags.includes("Professional Services")).map((project) => (
-                  <li key={project.title}>
-                    <Link href={`/project/${projectIdSegment(project)}`} className="text-primary underline underline-offset-4">
-                      {project.title}
-                    </Link>
-                  </li>
-                ))}
+                {projects
+                  .filter((project) => project.tags.includes("Professional Services"))
+                  .map((project) => (
+                    <li key={project.title}>
+                      <Link
+                        href={`/project/${projectIdSegment(project)}`}
+                        className="text-primary underline underline-offset-4"
+                      >
+                        {project.title}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </FadeIn>
           </div>
         </section>
 
         {/* Service area */}
-        <section
-          aria-labelledby="services-area"
-          className="mt-16 md:mt-20 max-w-5xl"
-        >
+        <section aria-labelledby="services-area" className="mt-16 md:mt-20 max-w-5xl">
           <SectionHeader
             eyebrow="Service area"
             title="Where I work."
-            description="Based in Durham, NH. Local-first across three regions — and happy to come meet you in person at least once if it helps."
+            description="Based in Durham, NH. Local-first across three regions, and happy to come meet you in person at least once if it helps."
             size="sub"
             icon={<MapPin className="h-4 w-4" />}
           />
@@ -259,17 +259,13 @@ export default function ServicesPage() {
             ))}
           </div>
           <FadeIn delay={0.16} className="mt-5 text-sm text-muted-foreground max-w-3xl">
-            Don't see your town? The list is representative, not exclusive —
-            if you're in the broader Seacoast NH, Southern Maine, or North
-            Shore Massachusetts region, get in touch.
+            Don't see your town? The list is representative, not exclusive. If you're in the broader
+            Seacoast NH, Southern Maine, or North Shore Massachusetts region, get in touch.
           </FadeIn>
         </section>
 
         {/* FAQ */}
-        <section
-          aria-labelledby="services-faq"
-          className="mt-16 md:mt-20 max-w-4xl"
-        >
+        <section aria-labelledby="services-faq" className="mt-16 md:mt-20 max-w-4xl">
           <SectionHeader
             eyebrow="Common questions"
             title="What people usually ask first."
@@ -281,12 +277,7 @@ export default function ServicesPage() {
           </h3>
           <ul className="divide-y divide-border border border-border rounded-md bg-card">
             {faqs.map((faq, i) => (
-              <FadeIn
-                as="li"
-                key={faq.question}
-                delay={i * 0.03}
-                className="p-6 md:p-7"
-              >
+              <FadeIn as="li" key={faq.question} delay={i * 0.03} className="p-6 md:p-7">
                 <h4 className="font-display text-base md:text-lg font-semibold text-foreground">
                   {faq.question}
                 </h4>
@@ -306,9 +297,8 @@ export default function ServicesPage() {
               Have a small business that needs a real website?
             </h2>
             <p className="mt-4 text-[0.975rem] leading-relaxed text-muted-foreground">
-              Tell me a sentence or two about your business and what you want
-              the site to do. I'll reply within a couple of business days to
-              set up a short, no-pressure call.
+              Tell me a sentence or two about your business and what you want the site to do. I'll
+              reply within a couple of business days to set up a short, no-pressure call.
             </p>
             <div className="mt-6">
               <Link

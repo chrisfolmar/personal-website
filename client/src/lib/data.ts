@@ -27,7 +27,7 @@ export const experiences: Experience[] = [
     company: "Fullscript",
     period: "March 2022 - March 2025",
     description:
-      "As Technical Lead, helped steer critical architectural projects — including ERP/WMS integration and cross-subsidiary fulfillment — that reduced NetSuite transaction load by 43%. Partnered with the team to rework the invoicing system around native NetSuite capabilities, cutting maintenance overhead by 95%. Beyond delivery, focused on scaling leadership: mentored three engineers into Senior roles and launched a Project Lead framework to support mid-level growth. Also created and facilitated the 'Only Tech Leads' forum, strengthening cross-org alignment and engineering leadership culture.",
+      "As Technical Lead, helped steer critical architectural projects, including ERP/WMS integration and cross-subsidiary fulfillment, that reduced NetSuite transaction load by 43%. Partnered with the team to rework the invoicing system around native NetSuite capabilities, cutting maintenance overhead by 95%. Beyond delivery, focused on scaling leadership: mentored three engineers into Senior roles and launched a Project Lead framework to support mid-level growth. Also created and facilitated the 'Only Tech Leads' forum, strengthening cross-org alignment and engineering leadership culture.",
   },
   {
     title: "Senior Software Engineer → Lead Software Engineer → Technical Program Manager",
@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
     company: "AI Foundry · Relianta, LLC · PixelMEDIA · Freeport Metrics",
     period: "2015 - 2020",
     description:
-      "Built the foundation as a full-stack engineer across a series of New England product and consulting companies — Lead Solution Engineer at AI Foundry, Lead Full-Stack Software Engineer at Relianta, Full-Stack Software Engineer at PixelMEDIA, and earlier engineering work starting at Freeport Metrics in Portland, Maine after finishing my Computer Science degree at the University of Southern Maine. Five years of shipping production code across web, mobile, and backend services for real customers — the experience that shaped how I still think about delivering software end-to-end.",
+      "Built the foundation as a full-stack engineer across a series of New England product and consulting companies: Lead Solution Engineer at AI Foundry, Lead Full-Stack Software Engineer at Relianta, Full-Stack Software Engineer at PixelMEDIA, and earlier engineering work starting at Freeport Metrics in Portland, Maine after finishing my Computer Science degree at the University of Southern Maine. Five years of shipping production code across web, mobile, and backend services for real customers. That's the experience that shaped how I still think about delivering software end-to-end.",
   },
   {
     title: "Freelance Developer",
@@ -59,57 +59,66 @@ export const skills: Skill[] = [
     // also the most current focus and the area carrying the biggest
     // business outcomes right now, so it leads the list.
     name: "AI & Automation Implementation",
-    percentage: 3/11*100, // 3 years out of 11 total
+    percentage: (3 / 11) * 100, // 3 years out of 11 total
     years: 3,
-    description: "Spearheaded AI initiatives including ML-based document processing, ChatGPT integration for customer support, and analytical product data algorithms. Built automation workflows that take repetitive operational work off teams' plates.",
+    description:
+      "Spearheaded AI initiatives including ML-based document processing, ChatGPT integration for customer support, and analytical product data algorithms. Built automation workflows that take repetitive operational work off teams' plates.",
   },
   {
     name: "Strategic & Operational Leadership",
-    percentage: 4/11*100, // 4 years out of 11 total
+    percentage: (4 / 11) * 100, // 4 years out of 11 total
     years: 4,
-    description: "Leading Fullscript's AI transformation effort, saving over 40% in operational time. Spearheading Fullscript's Go-to-Ruby migration, reducing stack complexity by 66%. Overseeing delivery of a dedicated PIM tool for our Product Catalog, partnering across the organization to ensure successful delivery.",
+    description:
+      "Leading Fullscript's AI transformation effort, saving over 40% in operational time. Spearheading Fullscript's Go-to-Ruby migration, reducing stack complexity by 66%. Overseeing delivery of a dedicated PIM tool for our Product Catalog, partnering across the organization to ensure successful delivery.",
   },
   {
     name: "Delivery Framework & SDLC",
-    percentage: 4/11*100, // 4 years out of 11 total
+    percentage: (4 / 11) * 100, // 4 years out of 11 total
     years: 4,
-    description: "Built an adaptable SDLC framework for planning, reviewing, and shipping work, adopted across more than 3 teams. Standardizes delivery cadence and quality gates while letting each team adapt it to their own context.",
+    description:
+      "Built an adaptable SDLC framework for planning, reviewing, and shipping work, adopted across more than 3 teams. Standardizes delivery cadence and quality gates while letting each team adapt it to their own context.",
   },
   {
     name: "Project & Program Management",
-    percentage: 6/11*100, // 6 years out of 11 total
+    percentage: (6 / 11) * 100, // 6 years out of 11 total
     years: 6,
-    description: "Implemented Agile methodologies (Scrum, Kanban) for high-priority projects. Created Asana Project Management processes, increasing visibility and ensuring alignment across teams. Designed lifecycle dashboards and KPI tracking systems, reducing monthly reporting prep by 90%.",
+    description:
+      "Implemented Agile methodologies (Scrum, Kanban) for high-priority projects. Created Asana Project Management processes, increasing visibility and ensuring alignment across teams. Designed lifecycle dashboards and KPI tracking systems, reducing monthly reporting prep by 90%.",
   },
   {
     name: "Team Leadership & Mentorship",
-    percentage: 7/11*100, // 7 years out of 11 total
+    percentage: (7 / 11) * 100, // 7 years out of 11 total
     years: 7,
-    description: "Managed 3 cross-functional teams (6-12 ICs), increasing project delivery by 300%. Mentored engineers into senior roles, creating a scalable Project Lead framework. Focused on building high-performing teams by fostering a culture of growth and collaboration.",
+    description:
+      "Managed 3 cross-functional teams (6-12 ICs), increasing project delivery by 300%. Mentored engineers into senior roles, creating a scalable Project Lead framework. Focused on building high-performing teams by fostering a culture of growth and collaboration.",
   },
   {
     name: "Cross-functional Collaboration",
-    percentage: 11/11*100, // 11 years out of 11 total
+    percentage: (11 / 11) * 100, // 11 years out of 11 total
     years: 11,
-    description: "Day-to-day partner to Finance, Customer Success, Product, Labs, and Operations leadership. Translates between business priorities and engineering tradeoffs so initiatives actually ship instead of stalling at the seams.",
+    description:
+      "Day-to-day partner to Finance, Customer Success, Product, Labs, and Operations leadership. Translates between business priorities and engineering tradeoffs so initiatives actually ship instead of stalling at the seams.",
   },
   {
     name: "Backend Development",
-    percentage: 11/11*100, // 11 years out of 11 total
+    percentage: (11 / 11) * 100, // 11 years out of 11 total
     years: 11,
-    description: "Expert-level Object Oriented Programming development skills spanning 8+ years, including architecting healthcare platform supporting 70,000+ practitioners and millions of patients with strict HIPAA compliance requirements.",
+    description:
+      "Expert-level Object Oriented Programming development skills spanning 8+ years, including architecting healthcare platform supporting 70,000+ practitioners and millions of patients with strict HIPAA compliance requirements.",
   },
   {
     name: "Frontend Development",
-    percentage: 11/11*100, // 11 years out of 11 total
+    percentage: (11 / 11) * 100, // 11 years out of 11 total
     years: 11,
-    description: "Led frontend modernization initiatives from legacy AngularJS to Angular architecture in SiteCore. Implemented design systems, accessibility standards, and performance optimizations.",
+    description:
+      "Led frontend modernization initiatives from legacy AngularJS to Angular architecture in SiteCore. Implemented design systems, accessibility standards, and performance optimizations.",
   },
   {
     name: "System Architecture & Integration",
-    percentage: 11/11*100, // 11 years out of 11 total
+    percentage: (11 / 11) * 100, // 11 years out of 11 total
     years: 11,
-    description: "Led NetSuite/WMS integration reducing transaction load by 43%, designed scalable AWS infrastructure supporting 15x growth in 3 years, and integrated carrier APIs to enable competitive rate-shopping strategies saving over $3m in 2 years.",
+    description:
+      "Led NetSuite/WMS integration reducing transaction load by 43%, designed scalable AWS infrastructure supporting 15x growth in 3 years, and integrated carrier APIs to enable competitive rate-shopping strategies saving over $3m in 2 years.",
   },
 ];
 
@@ -247,7 +256,8 @@ export const tools: Tool[] = [
 export const projects: Project[] = [
   {
     title: "Portfolio Website - Personal Showcase",
-    description: "My professional portfolio website built with modern web technologies. Features a responsive design with dark/light mode toggle, interactive skill visualizations, and comprehensive project case studies with detailed implementation notes.",
+    description:
+      "My professional portfolio website built with modern web technologies. Features a responsive design with dark/light mode toggle, interactive skill visualizations, and comprehensive project case studies with detailed implementation notes.",
     image: "/assets/images/optimized/projects/portfolio-new.png",
     tags: ["React", "TypeScript", "TailwindCSS", "Responsive Design"],
     demoLink: "https://chrisfolmar.com/",
@@ -256,7 +266,8 @@ export const projects: Project[] = [
   },
   {
     title: "Jennifer Mello, LICSW - Trauma Therapy",
-    description: "A calming, professional website for a licensed trauma therapist in Massachusetts. Designed with a soothing color palette to create a sense of safety for potential clients seeking trauma-informed therapy services.",
+    description:
+      "A calming, professional website for a licensed trauma therapist in Massachusetts. Designed with a soothing color palette to create a sense of safety for potential clients seeking trauma-informed therapy services.",
     image: "/assets/images/optimized/projects/jennifer-new.png",
     tags: ["WordPress", "Healthcare", "Professional Services", "Trauma Therapy"],
     demoLink: "https://jmellolicsw.com/",
@@ -265,7 +276,8 @@ export const projects: Project[] = [
   },
   {
     title: "Amy Cousineau, LICSW - Multi-State Therapy",
-    description: "A comprehensive therapy resource serving clients in Rhode Island and Massachusetts. Features specialized service pages for anxiety, depression, PTSD, and LGBTQIA+ support with easy navigation and secure contact forms.",
+    description:
+      "A comprehensive therapy resource serving clients in Rhode Island and Massachusetts. Features specialized service pages for anxiety, depression, PTSD, and LGBTQIA+ support with easy navigation and secure contact forms.",
     image: "/assets/images/optimized/projects/amy-new.png",
     tags: ["WordPress", "Healthcare", "Professional Services", "Mental Health"],
     demoLink: "https://acousineaulicsw.com/",
@@ -274,7 +286,8 @@ export const projects: Project[] = [
   },
   {
     title: "Locos Cocos Tacos - Restaurant Website",
-    description: "A vibrant website for Kittery, Maine's popular Mexican restaurant featuring a colorful design that reflects the restaurant's energy. Includes online ordering, gift card purchases, special event announcements, and service industry discounts.",
+    description:
+      "A vibrant website for Kittery, Maine's popular Mexican restaurant featuring a colorful design that reflects the restaurant's energy. Includes online ordering, gift card purchases, special event announcements, and service industry discounts.",
     image: "/assets/images/optimized/projects/locos-new.png",
     tags: ["WordPress", "Food & Beverage", "E-commerce", "Online Ordering"],
     demoLink: "https://locococostacos.com/",
@@ -283,7 +296,8 @@ export const projects: Project[] = [
   },
   {
     title: "Slip 14 - Marina & Waterfront Dining",
-    description: "An elegant website for a historic waterfront restaurant on Nantucket's Boat Basin. The site showcases their 17 seasons of dockside dining, beautiful harbor views, and focus on local seafood and fresh seasonal fare.",
+    description:
+      "An elegant website for a historic waterfront restaurant on Nantucket's Boat Basin. The site showcases their 17 seasons of dockside dining, beautiful harbor views, and focus on local seafood and fresh seasonal fare.",
     image: "/assets/images/optimized/projects/slip14-new.png",
     tags: ["WordPress", "Hospitality", "Booking System", "Visual Design"],
     demoLink: "https://www.slip14.com/",
@@ -292,7 +306,8 @@ export const projects: Project[] = [
   },
   {
     title: "Fullscript Healthcare Platform",
-    description: "As Engineering Manager at Fullscript, I lead development teams for this integrative healthcare platform serving 70,000+ practitioners and millions of patients. Implemented scalable architecture solutions while maintaining system reliability.",
+    description:
+      "As Engineering Manager at Fullscript, I lead development teams for this integrative healthcare platform serving 70,000+ practitioners and millions of patients. Implemented scalable architecture solutions while maintaining system reliability.",
     image: "/assets/images/optimized/projects/fullscript.png",
     tags: ["React", "Ruby on Rails", "Healthcare Tech", "Enterprise Scale"],
     demoLink: "https://fullscript.com/",
@@ -315,16 +330,14 @@ export const blogPosts: BlogPost[] = [
     // available on /case-studies without duplicating this featured card.
     id: 10,
     featured: true,
-    title:
-      "How to Increase Project Throughput by 300% with a Scalable Project Lead Framework",
+    title: "How to Increase Project Throughput by 300% with a Scalable Project Lead Framework",
     excerpt:
-      "How a scalable Project Lead framework tripled delivery throughput without adding headcount—by giving developers clearer ownership and a practical path into technical leadership.",
+      "How a scalable Project Lead framework tripled delivery throughput without adding headcount, by giving developers clearer ownership and a practical path into technical leadership.",
     date: "2025-10-09",
     coverImage: "/og-default.png",
     category: "Engineering Leadership",
     readTime: "4 min read",
-    externalUrl:
-      "https://builders.fullscript.com/posts/how-to-increase-project-throughput",
+    externalUrl: "https://builders.fullscript.com/posts/how-to-increase-project-throughput",
   },
   {
     // External post (per the externalUrl convention on BlogPost).
@@ -335,7 +348,7 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     title: "Team GSD Year 1",
     excerpt:
-      "A year-one retrospective on Team GSD — what worked, what we'd do differently, and what shipping AI-enabled operations across five departments actually looked like from the inside.",
+      "A year-one retrospective on Team GSD: what worked, what we'd do differently, and what shipping AI-enabled operations across five departments actually looked like from the inside.",
     date: "2026-03-20",
     coverImage: "/og-default.png",
     category: "AI-Enabled Operations",
@@ -345,15 +358,17 @@ export const blogPosts: BlogPost[] = [
   {
     id: 8,
     hidden: true,
-    archiveNote: "This article reflected an early take on AI-powered web development. My current work has moved well beyond WordPress comparisons.",
+    archiveNote:
+      "This article reflected an early take on AI-powered web development. My current work has moved well beyond WordPress comparisons.",
     title: "Why I Stopped Recommending WordPress: The Rise of AI-Powered Web Development",
-    excerpt: "After years of building WordPress sites for small businesses, I've completely changed my approach. Agentic coding tools like Claude Code, Replit, and Gemini have made it possible to build better websites faster — without the $300+ annual license fees.",
+    excerpt:
+      "After years of building WordPress sites for small businesses, I've completely changed my approach. Agentic coding tools like Claude Code, Replit, and Gemini have made it possible to build better websites faster, without the $300+ annual license fees.",
     date: "2026-02-10",
     coverImage: "/images/blog/ai-web-development.png",
     category: "AI-Enabled Operations",
     readTime: "7 min read",
     content: `
-      <p>For nearly a decade, WordPress was my go-to recommendation for small business clients. It was flexible, widely supported, and clients could manage their own content. But over the past year, something has fundamentally shifted in how websites get built — and I can no longer recommend WordPress with a straight face.</p>
+      <p>For nearly a decade, WordPress was my go-to recommendation for small business clients. It was flexible, widely supported, and clients could manage their own content. But over the past year, something has fundamentally shifted in how websites get built, and I can no longer recommend WordPress with a straight face.</p>
 
       <h3>The WordPress Problem Nobody Talks About</h3>
       <p>Let's be honest about the real cost of running a WordPress site in 2026:</p>
@@ -377,7 +392,7 @@ export const blogPosts: BlogPost[] = [
         <li>A custom React frontend with smooth animations and responsive design</li>
         <li>Server-side form handling with spam protection</li>
         <li>SEO optimization with dynamic meta tags and structured data</li>
-        <li>Performance that scores 90+ on Lighthouse — something WordPress sites rarely achieve without significant optimization</li>
+        <li>Performance that scores 90+ on Lighthouse, something WordPress sites rarely achieve without significant optimization</li>
       </ul>
       <p>The total annual hosting cost? Under $20. No plugin licenses. No security patches to worry about. No database bloat slowing things down.</p>
 
@@ -385,33 +400,34 @@ export const blogPosts: BlogPost[] = [
       <p>This is the question I get most often, and the answer is increasingly yes. You don't need to be a developer to use tools like Replit Agent. You can literally tell it "add a new section for my menu" or "change the color scheme to match my brand" and it handles the code for you.</p>
       <p>For my clients who need truly hands-off management, the workflow is simple:</p>
       <ul>
-        <li>Content lives in a structured data file — edit it like you'd edit a document</li>
-        <li>Images go in a folder — drag and drop</li>
+        <li>Content lives in a structured data file. Edit it like you'd edit a document</li>
+        <li>Images go in a folder. Drag and drop</li>
         <li>Need a new feature? Describe it in plain English and the AI builds it</li>
       </ul>
 
       <h3>The Domain and Hosting Question</h3>
-      <p>One concern I hear is "but where do I host it?" The answer is simpler than ever. Services like <strong>Squarespace Domains</strong>, <strong>GoDaddy</strong>, or <strong>Namecheap</strong> let you register your custom domain for $10-15/year. Then you point it to wherever your site is hosted — Replit, Vercel, Netlify, or any modern platform. Many of these platforms offer free or near-free hosting for personal and small business sites.</p>
+      <p>One concern I hear is "but where do I host it?" The answer is simpler than ever. Services like <strong>Squarespace Domains</strong>, <strong>GoDaddy</strong>, or <strong>Namecheap</strong> let you register your custom domain for $10-15/year. Then you point it to wherever your site is hosted (Replit, Vercel, Netlify, or any modern platform). Many of these platforms offer free or near-free hosting for personal and small business sites.</p>
       <p>Compare that to WordPress's managed hosting at $25-50/month and the choice becomes obvious.</p>
 
       <h3>When WordPress Still Makes Sense</h3>
-      <p>I want to be fair — WordPress isn't dead, and there are still cases where it makes sense:</p>
+      <p>I want to be fair. WordPress isn't dead, and there are still cases where it makes sense:</p>
       <ul>
         <li>Large content teams that need a traditional CMS workflow</li>
         <li>Complex e-commerce with thousands of products (though Shopify often wins here too)</li>
         <li>Organizations deeply invested in the WordPress ecosystem with custom integrations</li>
       </ul>
-      <p>But for the small businesses I work with — restaurants, therapists, local service providers — the overhead of WordPress is no longer justified when better, cheaper, faster alternatives exist.</p>
+      <p>But for the small businesses I work with (restaurants, therapists, local service providers) the overhead of WordPress is no longer justified when better, cheaper, faster alternatives exist.</p>
 
       <h3>My Updated Recommendation</h3>
       <p>If you're a small business owner considering a new website or thinking about your next redesign, here's my honest advice: skip WordPress. Use an AI-powered tool to build exactly what you need, host it cheaply, and spend the money you save on actually growing your business. The $300+ you'd spend on a WordPress business license alone could fund your entire web presence for years on a modern platform.</p>
-      <p>The future of small business web development isn't about content management systems — it's about AI tools that put the power directly in your hands.</p>
-    `
+      <p>The future of small business web development isn't about content management systems. It's about AI tools that put the power directly in your hands.</p>
+    `,
   },
   {
     id: 7,
     title: "A Practical Guide to Building Your Own Website with AI Coding Tools in 2026",
-    excerpt: "Step-by-step look at how non-developers can use Claude Code, Replit Agent, and Gemini to build professional websites without WordPress or expensive developers.",
+    excerpt:
+      "Step-by-step look at how non-developers can use Claude Code, Replit Agent, and Gemini to build professional websites without WordPress or expensive developers.",
     date: "2026-01-20",
     coverImage: "/images/blog/ai-tools-guide.png",
     category: "AI-Enabled Operations",
@@ -423,7 +439,7 @@ export const blogPosts: BlogPost[] = [
 
       <h4>Replit Agent</h4>
       <p><strong>Best for:</strong> Complete beginners who want an all-in-one experience</p>
-      <p>Replit Agent is the closest thing to "describe what you want and get a website." You open Replit, start a conversation with the Agent, and describe your website. It builds the entire thing — frontend, backend, database — and deploys it for you. You can iterate by just talking to it: "make the header bigger," "add a contact form," "change the font to something more professional."</p>
+      <p>Replit Agent is the closest thing to "describe what you want and get a website." You open Replit, start a conversation with the Agent, and describe your website. It builds the entire thing, frontend, backend, and database, and deploys it for you. You can iterate by just talking to it: "make the header bigger," "add a contact form," "change the font to something more professional."</p>
       <p>What makes Replit special is that everything happens in one place. You don't need to set up a development environment, figure out deployment, or manage hosting separately. It handles all of that. For small business owners who just want a website that works, this is the path of least resistance.</p>
 
       <h4>Claude Code</h4>
@@ -442,10 +458,10 @@ export const blogPosts: BlogPost[] = [
       <p>Open your AI tool of choice and describe what you need. Be specific about your business, your brand colors, what information you want to show, and any functionality you need (contact forms, menus, booking systems, etc.). The more detail you provide, the better the result.</p>
 
       <h4>Step 2: Review and Iterate (1-2 hours)</h4>
-      <p>The AI will generate a complete website. Look through it, identify what you like and what needs changing, and tell the AI what to adjust. This back-and-forth is where the magic happens — each iteration gets you closer to exactly what you want.</p>
+      <p>The AI will generate a complete website. Look through it, identify what you like and what needs changing, and tell the AI what to adjust. This back-and-forth is where the magic happens. Each iteration gets you closer to exactly what you want.</p>
 
       <h4>Step 3: Add Your Content (1-2 hours)</h4>
-      <p>Replace placeholder text with your actual business information. Add your real photos, update your services, write your about page. The AI can help with copywriting too — just ask it to "write a compelling about page for a family therapist in Boston" and you'll get a solid starting point.</p>
+      <p>Replace placeholder text with your actual business information. Add your real photos, update your services, write your about page. The AI can help with copywriting too. Just ask it to "write a compelling about page for a family therapist in Boston" and you'll get a solid starting point.</p>
 
       <h4>Step 4: Get Your Domain (10 minutes)</h4>
       <p>Head to GoDaddy, Squarespace Domains, Namecheap, or any registrar and grab your business domain. Expect to pay $10-15 per year. Most AI platforms will walk you through connecting your custom domain to your hosted site.</p>
@@ -494,16 +510,17 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Start with Replit Agent</strong> if you want the easiest experience with built-in hosting</li>
         <li><strong>Try Claude Code</strong> if you're comfortable with a terminal and want more control</li>
         <li><strong>Use Gemini</strong> if you're already deep in Google's ecosystem</li>
-        <li><strong>Don't overthink it</strong> — you can always iterate and improve later</li>
+        <li><strong>Don't overthink it.</strong> You can always iterate and improve later</li>
       </ul>
       <p>The barrier to having a professional web presence has never been lower. The tools are here, they're affordable, and they're only getting better. If you've been putting off building a website because of cost or complexity, now is the time to jump in.</p>
-    `
+    `,
   },
   {
     id: 6,
     featured: true,
     title: "Elevating Your Team Through Effective Feedback",
-    excerpt: "Insights from my experience as a Technical Lead at Fullscript on how to build a culture of constructive feedback that drives team growth and improves software quality.",
+    excerpt:
+      "Insights from my experience as a Technical Lead at Fullscript on how to build a culture of constructive feedback that drives team growth and improves software quality.",
     date: "2024-04-15",
     coverImage: "/images/blog/effective-feedback.png",
     category: "Engineering Leadership",
@@ -514,7 +531,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: 1,
     title: "Helping Small Businesses Thrive with WordPress",
-    excerpt: "How custom WordPress solutions can provide small businesses with professional websites that they can maintain themselves, reducing long-term costs while maintaining quality.",
+    excerpt:
+      "How custom WordPress solutions can provide small businesses with professional websites that they can maintain themselves, reducing long-term costs while maintaining quality.",
     date: "2023-07-15",
     coverImage: "/images/blog/wordpress-small-business.png",
     category: "Business Systems",
@@ -544,18 +562,19 @@ export const blogPosts: BlogPost[] = [
       <p>By focusing on training clients during handoff, I ensure they can handle routine updates themselves, only reaching out when they need specific technical assistance. This dramatically reduces their long-term costs compared to monthly maintenance plans.</p>
       
       <p>If you're a small business owner looking to establish or improve your online presence while maintaining control over your website and budget, WordPress might be the ideal solution. Feel free to reach out to discuss how this approach could work specifically for your business needs.</p>
-    `
+    `,
   },
   {
     id: 5,
     title: "Finding the Perfect Balance: Life as a Web Developer and New Husband",
-    excerpt: "Reflections on the journey of balancing a growing freelance web development business with personal milestones and the lessons learned along the way.",
+    excerpt:
+      "Reflections on the journey of balancing a growing freelance web development business with personal milestones and the lessons learned along the way.",
     date: "2024-07-10",
     coverImage: "/images/blog/perfect-balance.png",
     category: "Career / Reflection",
     readTime: "4 min read",
     content: `
-      <p>This summer marks both significant professional growth for my freelance web development business and a major personal milestone—my recent wedding in June. Balancing these two important aspects of life has been both challenging and rewarding, offering valuable lessons that I believe many freelancers and small business owners might relate to.</p>
+      <p>This summer marks both significant professional growth for my freelance web development business and a major personal milestone: my recent wedding in June. Balancing these two important aspects of life has been both challenging and rewarding, offering valuable lessons that I believe many freelancers and small business owners might relate to.</p>
       
       <h3>The Journey to Balance</h3>
       <p>The path to finding equilibrium between personal and professional life is rarely straightforward, especially when you're passionate about both. Here are some reflections on what this journey has taught me:</p>
@@ -579,12 +598,13 @@ export const blogPosts: BlogPost[] = [
       </ul>
       
       <p>For other freelancers and entrepreneurs navigating similar waters, I'd love to hear your stories and strategies for balancing work and personal milestones. After all, the journey is better when we share it.</p>
-    `
+    `,
   },
   {
     id: 2,
     title: "The 'Minimum Cost, Maximum Support' Approach to Web Development",
-    excerpt: "Exploring my philosophy of creating websites that clients can maintain themselves while providing support only when needed, making web presence more affordable for small businesses.",
+    excerpt:
+      "Exploring my philosophy of creating websites that clients can maintain themselves while providing support only when needed, making web presence more affordable for small businesses.",
     date: "2023-11-18",
     coverImage: "/images/blog/minimum-cost-approach.png",
     category: "Business Systems",
@@ -622,15 +642,16 @@ export const blogPosts: BlogPost[] = [
       <p>When clients do need help with something beyond their comfort zone, I'm readily available without the pressure of minimum monthly retainers.</p>
       
       <h4>2. Growth-Focused Consulting</h4>
-      <p>As businesses evolve, I provide strategic guidance on how their website can adapt to new needs—whether that's adding online booking for Slip 14 restaurant or implementing secure client forms for healthcare providers.</p>
+      <p>As businesses evolve, I provide strategic guidance on how their website can adapt to new needs, whether that's adding online booking for Slip 14 restaurant or implementing secure client forms for healthcare providers.</p>
       
       <p>This balanced approach allows small businesses to maintain professional web presences without unnecessary ongoing expenses. If this philosophy aligns with your business needs, I'd be happy to discuss how it might work for your specific situation.</p>
-    `
+    `,
   },
   {
     id: 3,
     title: "Designing Websites for Healthcare Professionals",
-    excerpt: "Special considerations when creating websites for therapists, healthcare providers, and wellness professionals that balance professionalism with accessibility and comfort.",
+    excerpt:
+      "Special considerations when creating websites for therapists, healthcare providers, and wellness professionals that balance professionalism with accessibility and comfort.",
     date: "2024-02-03",
     coverImage: "/images/blog/healthcare-websites.png",
     category: "Business Systems",
@@ -676,31 +697,33 @@ export const blogPosts: BlogPost[] = [
       <p>The specialized approach I've developed for healthcare websites has yielded meaningful results for my clients. Both Jennifer and Amy report that their websites effectively communicate their practice philosophies and regularly generate qualified client inquiries.</p>
       
       <p>If you're a healthcare professional looking to establish or improve your web presence, I'd be happy to discuss how these principles might apply to your specific practice.</p>
-    `
+    `,
   },
   {
     id: 4,
     title: "Why WordPress Will Continue to Dominate Small Business Websites in 2025",
-    excerpt: "Looking ahead to 2025, WordPress will maintain its dominance by continuing to offer unmatched flexibility, control, and growth potential for small businesses despite new competitors.",
+    excerpt:
+      "Looking ahead to 2025, WordPress will maintain its dominance by continuing to offer unmatched flexibility, control, and growth potential for small businesses despite new competitors.",
     date: "2024-10-15",
     coverImage: "/images/blog/wordpress-dominate-2025.png",
     category: "Business Systems",
     readTime: "6 min read",
     hidden: true,
-    archiveNote: "This post reflects my 2024 thinking. Since then, AI-powered web development has changed how I recommend small businesses build their sites.",
+    archiveNote:
+      "This post reflects my 2024 thinking. Since then, AI-powered web development has changed how I recommend small businesses build their sites.",
     content: `
       <p>With the proliferation of drag-and-drop website builders promising instant websites, many small business owners wonder if WordPress will still be relevant in 2025. After developing dozens of small business websites, I can confidently say that WordPress will continue to be the superior choice for businesses seeking long-term value.</p>
       
       <h3>The WordPress Advantage in 2025</h3>
       
       <h4>1. Unmatched Flexibility</h4>
-      <p>While platforms like Wix and Squarespace offer simplicity, they ultimately restrict what you can do with your website. WordPress provides unlimited customization potential, allowing businesses to create truly unique websites that stand out from template-based competitors. For Locos Cocos Tacos, we implemented a custom online ordering system that seamlessly integrates with their specific kitchen workflow—something impossible with most limited platforms.</p>
+      <p>While platforms like Wix and Squarespace offer simplicity, they ultimately restrict what you can do with your website. WordPress provides unlimited customization potential, allowing businesses to create truly unique websites that stand out from template-based competitors. For Locos Cocos Tacos, we implemented a custom online ordering system that seamlessly integrates with their specific kitchen workflow, something impossible with most limited platforms.</p>
       
       <h4>2. Ownership and Portability</h4>
       <p>With WordPress, businesses own their website completely. Unlike proprietary platforms that can hold your website hostage through mandatory monthly fees, WordPress sites can be moved between hosting providers without redesign. This gives small businesses leverage and freedom in managing their digital assets.</p>
       
       <h4>3. SEO Advantages</h4>
-      <p>WordPress continues to excel in search engine optimization capabilities. With plugins like Yoast SEO and built-in features designed for optimal indexing, WordPress sites consistently outperform other platforms in organic search results—a critical advantage for small businesses competing against larger companies with bigger advertising budgets.</p>
+      <p>WordPress continues to excel in search engine optimization capabilities. With plugins like Yoast SEO and built-in features designed for optimal indexing, WordPress sites consistently outperform other platforms in organic search results, a critical advantage for small businesses competing against larger companies with bigger advertising budgets.</p>
       
       <h4>4. Growing Block Editor Ecosystem</h4>
       <p>The WordPress block editor (Gutenberg) has matured significantly, offering increasingly user-friendly content management that rivals the simplicity of drag-and-drop builders while maintaining WordPress's powerful backend capabilities. This makes content updates exceptionally accessible for non-technical business owners.</p>
@@ -720,7 +743,7 @@ export const blogPosts: BlogPost[] = [
       <strong>Reality:</strong> WordPress powers approximately 43% of all websites on the internet, from small business sites to massive e-commerce platforms and complex applications.</p>
       
       <p>If you're considering a new website for your small business, I'd be happy to discuss whether WordPress might be the right platform for your specific needs and goals.</p>
-    `
+    `,
   },
 ];
 
@@ -767,9 +790,9 @@ export const caseStudies: CaseStudy[] = [
     readTime: "7 min read",
     title: "Scaling BSE Project Throughput by ~300%",
     summary:
-      "How we tripled what the Business Systems Engineering org could ship without adding headcount — by fixing the operating model, not the people.",
+      "How we tripled what the Business Systems Engineering org could ship without adding headcount, by fixing the operating model, not the people.",
     problem:
-      "When I stepped into the Engineering Manager role, the Business Systems Engineering org was delivering a fraction of its potential. Initiatives sat in flight for months, work-in-progress was piling up across the team, and stakeholder trust was eroding. We were not understaffed — we were over-committed and under-coordinated.",
+      "When I stepped into the Engineering Manager role, the Business Systems Engineering org was delivering a fraction of its potential. Initiatives sat in flight for months, work-in-progress was piling up across the team, and stakeholder trust was eroding. We were not understaffed. We were over-committed and under-coordinated.",
     context:
       "Three globally distributed teams supporting Finance, Fulfillment, Customer Support, and Catalog. Highly cross-functional surface area, multiple competing roadmaps, and a long backlog of half-finished projects with no clear owner or finish line.",
     whatChanged: [
@@ -794,7 +817,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Asana", "Notion", "Slack", "Google Sheets", "Looker"],
     lessonsLearned: [
       "Throughput problems are almost always operating-model problems, not effort problems.",
-      "Visibility is leverage — the dashboard that shows truth is worth more than the meeting that explains it.",
+      "Visibility is leverage. The dashboard that shows truth is worth more than the meeting that explains it.",
       "Mid-level engineers will rise to ownership if you give them the frame and the air cover.",
     ],
   },
@@ -805,7 +828,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Replacing status meetings and Slack archaeology with a single async source of truth across five business divisions.",
     problem:
-      "Cross-functional partners — Finance, Customer Success, Operations, Product, Labs — could not get a straight answer to 'what is engineering doing for us right now?' without DMing me or sitting through a meeting. Information lived in heads, threads, and out-of-date decks.",
+      "Cross-functional partners in Finance, Customer Success, Operations, Product, and Labs could not get a straight answer to 'what is engineering doing for us right now?' without DMing me or sitting through a meeting. Information lived in heads, threads, and out-of-date decks.",
     context:
       "Five departments depending on Business Systems Engineering output. Distributed teams across multiple time zones. A culture that defaulted to synchronous updates and ad-hoc Slack pings whenever someone needed visibility.",
     whatChanged: [
@@ -828,7 +851,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: ["Asana", "Slack", "Notion", "Google Workspace"],
     lessonsLearned: [
-      "Async only works if the format is boring and consistent — novelty kills adoption.",
+      "Async only works if the format is boring and consistent. Novelty kills adoption.",
       "Stakeholders don't want more information, they want the right information in one place.",
       "Removing meetings is a feature, not a side effect.",
     ],
@@ -838,7 +861,7 @@ export const caseStudies: CaseStudy[] = [
     lastModified: "2026-05-01",
     title: "Business Systems & ERP/WMS Modernization",
     summary:
-      "Rearchitecting how Fullscript's commerce platform talks to NetSuite and the WMS — cutting transaction load by 43% and unlocking cross-subsidiary fulfillment.",
+      "Rearchitecting how Fullscript's commerce platform talks to NetSuite and the WMS, cutting transaction load by 43% and unlocking cross-subsidiary fulfillment.",
     problem:
       "The integration layer between our commerce platform, NetSuite ERP, and our warehouse management system had grown organically for years. It was generating an enormous volume of NetSuite transactions, was brittle to schema changes, and could not support the cross-subsidiary fulfillment model Fullscript needed to grow.",
     context:
@@ -846,7 +869,7 @@ export const caseStudies: CaseStudy[] = [
     whatChanged: [
       "Led the team through a redesign of the order-to-cash and fulfillment integration to consolidate redundant transactions.",
       "Partnered with platform engineering to rework the invoicing pipeline so it leveraged native NetSuite capabilities instead of custom middleware.",
-      "Co-designed and shipped cross-subsidiary fulfillment with the WMS and finance partners — an order in one entity could be fulfilled by another without manual reconciliation.",
+      "Co-designed and shipped cross-subsidiary fulfillment with the WMS and finance partners, so an order in one entity could be fulfilled by another without manual reconciliation.",
       "Worked with the architecture group to establish alignment standards so future integrations followed the same patterns.",
     ],
     systemsIntroduced: [
@@ -863,7 +886,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: ["NetSuite", "SuiteScript", "Ruby on Rails", "AWS", "WMS APIs", "Carrier APIs"],
     lessonsLearned: [
-      "The cheapest integration is the one you don't write — lean on the platform first.",
+      "The cheapest integration is the one you don't write. Lean on the platform first.",
       "Transaction volume is a tax; reducing it pays compound interest in cost, performance, and reliability.",
       "Modernization works best when it's tied to a business outcome the org actually wants.",
     ],
@@ -874,15 +897,15 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     title: "Team GSD: AI-Enabled Workflow Transformation",
     summary:
-      "Standing up a cross-functional AI transformation effort across five departments — turning the repetitive operational work that bogs teams down into systems that just run.",
+      "Standing up a cross-functional AI transformation effort across five departments, turning the repetitive operational work that bogs teams down into systems that just run.",
     problem:
-      "Operational teams across Finance, Customer Success, Catalog, Fulfillment, and Support were spending huge portions of their week on repetitive, low-leverage work — copy/paste between systems, manual reconciliation, drafting the same email a hundred different ways. Traditional automation projects were too slow and too narrow to keep up.",
+      "Operational teams across Finance, Customer Success, Catalog, Fulfillment, and Support were spending huge portions of their week on repetitive, low-leverage work: copy/paste between systems, manual reconciliation, drafting the same email a hundred different ways. Traditional automation projects were too slow and too narrow to keep up.",
     context:
       "A People First, AI Empowered philosophy: AI is leverage for the humans doing the work, not a replacement for them. Five departments, dozens of distinct workflows, and a strong cultural appetite to experiment if the path was made safe and clear.",
     whatChanged: [
-      "Stood up Team GSD as a cross-functional unit chartered to find and ship AI-enabled wins — staffed across engineering, ops, and the partner departments.",
+      "Stood up Team GSD as a cross-functional unit chartered to find and ship AI-enabled wins, staffed across engineering, ops, and the partner departments.",
       "Defined a three-tier operating model with the team: Easy Wins (ship in days), Initiatives (ship in weeks), and Reworks (rethink the workflow end-to-end).",
-      "Stood up a tooling stack — n8n, Cursor, ChatGPT Enterprise, NotebookLM — that let small teams move fast without breaking governance.",
+      "Stood up a tooling stack (n8n, Cursor, ChatGPT Enterprise, NotebookLM) that let small teams move fast without breaking governance.",
       "Embedded alongside each department to pair on the first few automations, then handed ownership back so they could build their own.",
     ],
     systemsIntroduced: [
@@ -899,7 +922,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Cursor", "ChatGPT Enterprise", "NotebookLM", "Linear", "Slack"],
     lessonsLearned: [
-      "Trust is the bottleneck — if the humans doing the work don't trust the tool, the workflow dies.",
+      "Trust is the bottleneck. If the humans doing the work don't trust the tool, the workflow dies.",
       "Easy Wins build the credibility that buys you the right to attempt the Reworks.",
       "The biggest unlock isn't the model, it's the operating model around the model.",
     ],

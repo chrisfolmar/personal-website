@@ -114,33 +114,21 @@ export default function CaseStudyDetail() {
 
         <div className="max-w-3xl">
           <FadeIn as="section" className="mt-12 first:mt-0">
-            <SectionHeader
-              size="sub"
-              icon={<AlertCircle className="h-4 w-4" />}
-              title="Problem"
-            />
+            <SectionHeader size="sub" icon={<AlertCircle className="h-4 w-4" />} title="Problem" />
             <div className="text-[0.975rem] leading-relaxed text-muted-foreground">
               <p>{study.problem}</p>
             </div>
           </FadeIn>
 
           <FadeIn as="section" delay={0.05} className="mt-12">
-            <SectionHeader
-              size="sub"
-              icon={<Compass className="h-4 w-4" />}
-              title="Context"
-            />
+            <SectionHeader size="sub" icon={<Compass className="h-4 w-4" />} title="Context" />
             <div className="text-[0.975rem] leading-relaxed text-muted-foreground">
               <p>{study.context}</p>
             </div>
           </FadeIn>
 
           <FadeIn as="section" delay={0.05} className="mt-12">
-            <SectionHeader
-              size="sub"
-              icon={<Wrench className="h-4 w-4" />}
-              title="What changed"
-            />
+            <SectionHeader size="sub" icon={<Wrench className="h-4 w-4" />} title="What changed" />
             <ul className="text-[0.975rem] leading-relaxed text-muted-foreground space-y-3 list-disc pl-5 marker:text-primary/60">
               {study.whatChanged.map((item, i) => (
                 <li key={i}>{item}</li>
@@ -170,10 +158,8 @@ export default function CaseStudyDetail() {
             <ul className="text-[0.975rem] leading-relaxed text-muted-foreground space-y-3 list-disc pl-5 marker:text-primary/60">
               {study.impact.map((metric) => (
                 <li key={metric.label}>
-                  <span className="font-semibold text-foreground">
-                    {metric.value}
-                  </span>{" "}
-                  — {metric.label}
+                  <span className="font-semibold text-foreground">{metric.value}</span>{" "}
+                  {metric.label}
                 </li>
               ))}
             </ul>

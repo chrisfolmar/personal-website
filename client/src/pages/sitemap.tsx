@@ -69,7 +69,7 @@ export default function Sitemap() {
           headingLevel={1}
           eyebrow="Sitemap"
           title="Everything on the site, in one place."
-          description="A quick index of the pages, case studies, projects, and posts here — useful if you landed on something specific and want to see what else is around."
+          description="A quick index of the pages, case studies, projects, and posts here. Useful if you landed on something specific and want to see what else is around."
         />
 
         <div className="grid lg:grid-cols-2 gap-6 md:gap-8 max-w-5xl">
@@ -130,7 +130,9 @@ export default function Sitemap() {
           </FadeIn>
 
           <FadeIn delay={0.12} className="bg-card border border-border rounded-md p-6 md:p-7">
-            <h2 id="projects" className="text-eyebrow mb-5 scroll-mt-28">Projects</h2>
+            <h2 id="projects" className="text-eyebrow mb-5 scroll-mt-28">
+              Projects
+            </h2>
             <ul className="space-y-1">
               {projects.map((project) => (
                 <li key={project.title}>

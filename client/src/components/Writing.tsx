@@ -15,15 +15,12 @@ function Writing() {
     .slice(0, 3);
 
   return (
-    <section
-      id="writing"
-      className="py-20 md:py-28"
-    >
+    <section id="writing" className="py-20 md:py-28">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Writing"
           title="Recent posts."
-          description="A running notebook on what I'm seeing in the field. If something here is useful, take it. If you disagree, even better — I'd love to hear why."
+          description="A running notebook on what I'm seeing in the field. If something here is useful, take it. If you disagree, even better. I'd love to hear why."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">

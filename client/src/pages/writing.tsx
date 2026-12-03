@@ -10,6 +10,7 @@ import { WRITING_METADATA, WRITING_PATH } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
 import { cn } from "@/lib/utils";
 import { devOnlyText, isDev, isPlaceholder } from "@/lib/placeholder";
+import { trackEvent } from "@/lib/analytics";
 
 const ALL_CATEGORIES = "All";
 
@@ -106,6 +107,9 @@ export default function WritingIndex() {
   }, [initialCategory]);
 
   const handleCategoryChange = (category: string) => {
+    if (category !== activeCategory) {
+      trackEvent("writing_category_selected", { category });
+    }
     setActiveCategory(category);
     const params = new URLSearchParams(search);
     if (category === ALL_CATEGORIES) {
@@ -188,6 +192,7 @@ export default function WritingIndex() {
                   externalUrl={item.externalUrl}
                   externalSource={item.externalUrl ? "Fullscript Builders Corner" : undefined}
                   href={item.href}
+                  trackLocation="start_here"
                 />
               ))}
             </div>
@@ -254,6 +259,7 @@ export default function WritingIndex() {
                 readTime={post.readTime}
                 category={post.category}
                 delay={i * 0.05}
+                trackLocation="writing_list"
                 externalUrl={post.externalUrl}
                 externalSource={post.externalUrl ? "Fullscript Builders Corner" : undefined}
               />

@@ -165,6 +165,9 @@ function About() {
             <FadeIn className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href="https://www.linkedin.com/in/clfolmar"
+                data-track="social_link_clicked"
+                data-track-network="linkedin"
+                data-track-location="about"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80"

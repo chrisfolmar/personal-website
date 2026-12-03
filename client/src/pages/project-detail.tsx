@@ -178,6 +178,9 @@ export default function ProjectDetail() {
               {project.codeLink === "https://github.com/chrisfolmar" ? (
                 <a 
                   href={project.demoLink} 
+                  data-track="client_site_clicked"
+                  data-track-project={projectId ?? ""}
+                  data-track-location="project_detail"
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="bg-primary text-white py-3 px-6 rounded-md flex items-center justify-center hover:bg-primary/90 transition-colors max-w-xs mx-auto"
@@ -189,6 +192,9 @@ export default function ProjectDetail() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
                   <a 
                     href={project.demoLink} 
+                  data-track="client_site_clicked"
+                  data-track-project={projectId ?? ""}
+                  data-track-location="project_detail"
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="bg-primary text-white py-3 px-6 rounded-md flex items-center justify-center hover:bg-primary/90 transition-colors"

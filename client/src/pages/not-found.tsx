@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 import { ArrowRight, Home, FileText, Layers } from "lucide-react";
 import { resolvePageMetadata } from "@/lib/metadata/routes";
 import { usePageSeo } from "@/lib/metadata/usePageSeo";
@@ -9,6 +11,12 @@ import SignatureMotif from "@/components/SignatureMotif";
 export default function NotFound() {
   const [location] = useLocation();
   usePageSeo(resolvePageMetadata(location));
+
+  // Path only (wouter's location never includes the query string), so
+  // broken inbound links show up without leaking query parameters.
+  useEffect(() => {
+    trackEvent("not_found_viewed", { path: location.slice(0, 200) });
+  }, [location]);
 
   return (
     <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 overflow-hidden">

@@ -55,6 +55,8 @@ export default function HomePage() {
       >
         <Link
           href="/contact"
+          data-track="contact_cta_clicked"
+          data-track-location="home_cta_band"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-background text-foreground font-medium hover:bg-background/90 transition-colors"
           style={{ boxShadow: "3px 3px 0 hsl(var(--marker))" }}
         >

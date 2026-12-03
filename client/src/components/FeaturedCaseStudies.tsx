@@ -52,6 +52,7 @@ function FeaturedCaseStudies() {
               summary={study.summary}
               impact={study.impact}
               delay={i * 0.05}
+              trackLocation="home_featured"
             />
           ))}
         </div>

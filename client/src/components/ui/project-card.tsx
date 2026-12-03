@@ -120,6 +120,9 @@ function ProjectCard({ project, delay = 0 }: ProjectCardProps) {
               rel="noopener noreferrer" 
               className="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700" 
               aria-label="Visit live site"
+              data-track="client_site_clicked"
+              data-track-project={getProjectSlug(project.title)}
+              data-track-location="project_card"
               onClick={(e) => {
                 e.stopPropagation();
               }}

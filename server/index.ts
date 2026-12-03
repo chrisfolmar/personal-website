@@ -24,6 +24,10 @@ const isDev = process.env.NODE_ENV !== "production";
 // server injects some module-shim helpers inline, so in dev we add
 // `'unsafe-inline'` to script-src as a fallback alongside the nonce;
 // production keeps the nonce-only policy.
+//
+// https://i.replit.com serves the Replit Analytics (Umami) tracker that
+// the hosting platform injects into published HTML, and receives its
+// event beacons. It is the only third-party script origin besides GA.
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -37,10 +41,11 @@ app.use(
         // ignore 'unsafe-inline' when a nonce is also present, so the
         // two are mutually exclusive.
         scriptSrc: isDev
-          ? ["'self'", "'unsafe-inline'", "https://www.googletagmanager.com"]
+          ? ["'self'", "'unsafe-inline'", "https://www.googletagmanager.com", "https://i.replit.com"]
           : [
               "'self'",
               "https://www.googletagmanager.com",
+              "https://i.replit.com",
               (_req: IncomingMessage, res: ServerResponse) =>
                 `'nonce-${(res as ServerResponse & { locals: { cspNonce: string } }).locals.cspNonce}'`,
             ],
@@ -56,6 +61,7 @@ app.use(
           "https://www.google-analytics.com",
           "https://analytics.google.com",
           "https://www.googletagmanager.com",
+          "https://i.replit.com",
         ],
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],

@@ -22,6 +22,9 @@ interface WritingCardProps {
   // `/blog/{id}` — used to surface case studies in the /writing
   // featured row.
   href?: string;
+  // Where the card is shown (writing_list, home_recent, related_rail,
+  // start_here). Tags outbound-article and case-study click events.
+  trackLocation?: string;
 }
 
 function WritingCard({
@@ -35,6 +38,7 @@ function WritingCard({
   externalUrl,
   externalSource,
   href,
+  trackLocation = "unknown",
 }: WritingCardProps) {
   const cardClassName =
     "group flex h-full flex-col bg-card border border-border rounded-md p-7 transition-all hover:border-primary/40 hover:shadow-md";
@@ -89,6 +93,10 @@ function WritingCard({
           rel="noopener noreferrer"
           className={cardClassName}
           data-testid={`writing-card-external-${id}`}
+          data-track="external_article_opened"
+          data-track-article-id={String(id)}
+          data-track-publication={externalSource ?? "external"}
+          data-track-location={trackLocation}
           aria-label={`${title} (opens on ${externalSource ?? "external site"})`}
         >
           {body}
@@ -98,6 +106,13 @@ function WritingCard({
           href={href ?? `/blog/${id}`}
           className={cardClassName}
           data-testid={`writing-card-${id}`}
+          {...(href?.startsWith("/case-studies/")
+            ? {
+                "data-track": "case_study_card_clicked",
+                "data-track-slug": href.slice("/case-studies/".length),
+                "data-track-location": trackLocation,
+              }
+            : {})}
         >
           {body}
         </Link>

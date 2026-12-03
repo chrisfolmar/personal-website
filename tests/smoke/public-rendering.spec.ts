@@ -48,6 +48,9 @@ test.describe("public server rendering", () => {
   });
 
   test("all public routes hydrate cleanly on desktop and mobile", async ({ browser }) => {
+    // 13 routes x 2 viewports of full dev-server page loads (about 1s each
+    // against Vite) regularly runs past the 30s default.
+    test.setTimeout(120_000);
     for (const viewport of [
       { width: 1280, height: 800 },
       { width: 390, height: 844 },

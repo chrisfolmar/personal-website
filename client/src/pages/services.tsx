@@ -303,6 +303,8 @@ export default function ServicesPage() {
             <div className="mt-6">
               <Link
                 href="/contact"
+                data-track="contact_cta_clicked"
+                data-track-location="services"
                 className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[3px_3px_0_hsl(var(--marker))] hover:shadow-[2px_2px_0_hsl(var(--marker))] transition-shadow"
                 data-testid="services-cta-contact"
               >

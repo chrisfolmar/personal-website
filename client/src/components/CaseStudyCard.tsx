@@ -9,6 +9,9 @@ interface CaseStudyCardProps {
   summary: string;
   impact: { label: string; value: string }[];
   delay?: number;
+  // Where the card is shown (home_featured, case_studies_index,
+  // related_rail). Tags the case_study_card_clicked event.
+  trackLocation?: string;
 }
 
 function CaseStudyCard({
@@ -17,6 +20,7 @@ function CaseStudyCard({
   summary,
   impact,
   delay = 0,
+  trackLocation = "unknown",
 }: CaseStudyCardProps) {
   const topImpact = impact.slice(0, 3);
 
@@ -24,6 +28,9 @@ function CaseStudyCard({
     <FadeIn delay={delay} className="h-full">
       <Link
         href={`/case-studies/${slug}`}
+        data-track="case_study_card_clicked"
+        data-track-slug={slug}
+        data-track-location={trackLocation}
         className="group flex h-full flex-col bg-card border border-border rounded-md p-7 md:p-8 transition-all hover:border-primary/40 hover:shadow-md"
       >
         <h3 className="font-display text-xl md:text-2xl font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">

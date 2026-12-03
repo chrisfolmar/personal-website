@@ -207,6 +207,7 @@ export default function CaseStudyDetail() {
                   readTime={post.readTime}
                   category={post.category}
                   delay={i * 0.05}
+                  trackLocation="related_rail"
                 />
               ))}
             </div>
@@ -220,6 +221,9 @@ export default function CaseStudyDetail() {
               <Link
                 key={other.slug}
                 href={`/case-studies/${other.slug}`}
+                data-track="case_study_card_clicked"
+                data-track-slug={other.slug}
+                data-track-location="more_case_studies"
                 className="group flex flex-col bg-card border border-border rounded-md p-6 hover:border-primary/40 transition-colors"
               >
                 <h3 className="font-display text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">

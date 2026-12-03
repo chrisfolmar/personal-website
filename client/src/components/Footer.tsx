@@ -48,6 +48,10 @@ export default function Footer() {
   };
 
   const renderLink = (link: FooterLink) => {
+    const trackContact = link.href === "/contact";
+    const trackProps = trackContact
+      ? { "data-track": "contact_cta_clicked", "data-track-location": "footer" }
+      : {};
     const className =
       "text-sm text-muted-foreground hover:text-primary transition-colors";
 
@@ -81,7 +85,7 @@ export default function Footer() {
       );
     }
     return (
-      <Link key={link.label} href={link.href ?? "/"} className={className}>
+      <Link key={link.label} href={link.href ?? "/"} className={className} {...trackProps}>
         {link.label}
       </Link>
     );
@@ -142,7 +146,7 @@ export default function Footer() {
           </p>
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          This site uses Google Analytics to understand visit patterns.
+          This site uses Google Analytics and Replit Analytics to understand visit patterns.
         </p>
       </div>
     </footer>

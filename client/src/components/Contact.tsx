@@ -23,6 +23,7 @@ import { Mail, MapPin, CheckCircle2, AlertOctagon, ShieldAlert } from "lucide-re
 import { SiGithub, SiX, SiInstagram, SiMedium } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { ExtendedContactFormData } from "@/types";
+import { socialNetwork, trackEvent } from "@/lib/analytics";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface ContactResponse {
@@ -112,6 +113,11 @@ export default function Contact() {
     },
     onSuccess: (response) => {
       const notificationSent = response.deliveryStatus === "sent";
+      trackEvent("contact_form_submitted", {
+        outcome: "success",
+        delivery: response.deliveryStatus,
+        page: window.location.pathname,
+      });
       setFormStatus(notificationSent ? "success" : "stored");
       toast({
         title: notificationSent ? "Message sent!" : "Message safely received",
@@ -125,6 +131,11 @@ export default function Contact() {
     },
     onError: (error: any) => {
       setFormStatus("error");
+      trackEvent("contact_form_submitted", {
+        outcome: "error",
+        status: typeof error?.status === "number" ? error.status : 0,
+        page: window.location.pathname,
+      });
       let errorTitle = "Error sending message";
       let errorDescription = "There was an error sending your message. Please try again.";
 
@@ -283,7 +294,12 @@ export default function Contact() {
                       <AlertDescription className="text-amber-900 dark:text-amber-200">
                         Your message was safely saved, but the email notification was not sent. If
                         your request is urgent, email me directly at{" "}
-                        <a className="underline font-medium" href={`mailto:${contact.email}`}>
+                        <a
+                          className="underline font-medium"
+                          href={`mailto:${contact.email}`}
+                          data-track="email_link_clicked"
+                          data-track-location="contact_fallback_notice"
+                        >
                           {contact.email}
                         </a>
                         .
@@ -341,6 +357,8 @@ export default function Contact() {
                   <a
                     href={`mailto:${contact.email}`}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    data-track="email_link_clicked"
+                    data-track-location="contact_page"
                   >
                     {contact.email}
                   </a>
@@ -386,6 +404,9 @@ export default function Contact() {
                       aria-label={social.name}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-track="social_link_clicked"
+                      data-track-network={socialNetwork(social.name)}
+                      data-track-location="contact_page"
                       className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
                     >
                       <SocialIcon className="h-4 w-4" />

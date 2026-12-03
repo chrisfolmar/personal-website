@@ -120,6 +120,9 @@ export default function Sitemap() {
                 <li key={study.slug}>
                   <Link
                     href={`/case-studies/${study.slug}`}
+                    data-track="case_study_card_clicked"
+                    data-track-slug={study.slug}
+                    data-track-location="sitemap"
                     className="block px-2 py-2 rounded-md text-foreground hover:bg-muted transition-colors"
                   >
                     {study.title}
@@ -155,6 +158,10 @@ export default function Sitemap() {
                   <li key={post.id}>
                     <a
                       href={post.externalUrl}
+                      data-track="external_article_opened"
+                      data-track-article-id={String(post.id)}
+                      data-track-publication="Fullscript Builders Corner"
+                      data-track-location="sitemap"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block px-2 py-2 rounded-md text-foreground hover:bg-muted transition-colors"

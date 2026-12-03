@@ -381,6 +381,7 @@ export default function BlogPost() {
                 readTime={rp.readTime}
                 category={rp.category}
                 delay={i * 0.05}
+                trackLocation="related_rail"
               />
             ))}
           </div>
@@ -401,6 +402,7 @@ export default function BlogPost() {
                   summary={study.summary}
                   impact={study.impact}
                   delay={i * 0.05}
+                  trackLocation="related_rail"
                 />
               ))}
             </div>

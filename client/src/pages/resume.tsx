@@ -83,12 +83,17 @@ export default function Resume() {
                 <a
                   href={`mailto:${contact.email}`}
                   className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                  data-track="email_link_clicked"
+                  data-track-location="resume_header"
                 >
                   <Mail className="h-4 w-4" />
                   {contact.email}
                 </a>
                 <a
                   href="https://www.linkedin.com/in/clfolmar"
+                  data-track="social_link_clicked"
+                  data-track-network="linkedin"
+                  data-track-location="resume_header"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
@@ -102,6 +107,9 @@ export default function Resume() {
               <Button asChild size="lg" className="inline-flex items-center gap-2">
                 <a
                   href="https://www.linkedin.com/in/clfolmar"
+                  data-track="social_link_clicked"
+                  data-track-network="linkedin"
+                  data-track-location="resume_button"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -226,7 +234,14 @@ export default function Resume() {
               Want to talk about engineering leadership, AI transformation, or just trade notes?
             </p>
             <Button asChild size="lg">
-              <a href={`mailto:${contact.email}`}>Get in touch</a>
+              <a
+                href={`mailto:${contact.email}`}
+                data-track="contact_cta_clicked"
+                data-track-location="resume_footer"
+                data-track-method="email"
+              >
+                Get in touch
+              </a>
             </Button>
           </FadeIn>
         </div>

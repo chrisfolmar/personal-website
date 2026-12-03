@@ -41,6 +41,7 @@ export default function CaseStudies() {
               summary={study.summary}
               impact={study.impact}
               delay={index * 0.05}
+              trackLocation="case_studies_index"
             />
           ))}
         </div>

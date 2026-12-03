@@ -41,12 +41,17 @@ export default function Header() {
     const onClick = isMobile ? closeMobileMenu : undefined;
 
     if (item.href) {
+      const trackContact = item.href === "/contact";
       return (
         <Link
           key={item.label}
           href={item.href}
           onClick={onClick}
           className={className}
+          data-track={trackContact ? "contact_cta_clicked" : undefined}
+          data-track-location={
+            trackContact ? (isMobile ? "header_mobile" : "header") : undefined
+          }
         >
           {item.label}
         </Link>

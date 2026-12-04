@@ -9,8 +9,8 @@
 - Local small businesses seeking freelance web design: restaurants and therapists in Seacoast NH, Southern Maine, North Shore MA; based in Durham NH.
 
 ## Rendering and crawler assumptions
-- Express + Vite React/Wouter app; server injects route-specific head metadata/JSON-LD, but body is client-rendered.
-- Canonical domain emitted by source is https://chrisfolmar.com. External writing belongs to its original publication.
+- Express + Vite React/Wouter app; server injects route-specific head metadata/JSON-LD and renders the shared public route tree with React renderToString via client/src/entry-server.tsx. Browser hydrates that HTML.
+- Canonical domain emitted by source is https://chrisfolmar.com. External writing belongs to its original publication and direct article requests permanently redirect there.
 - Assume public content should be indexable and available to social and AI retrieval crawlers. No intentional AI blocking identified.
 - Placeholder personal content should remain hidden in production until completed.
 
